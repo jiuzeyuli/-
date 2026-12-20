@@ -396,7 +396,7 @@ body.is-admin .wall__admin{display:flex}
 .to-top:hover{border-color:var(--gold-dim);color:var(--gold)}
 
 /* 提示 */
-.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);z-index:150;padding:12px 22px;border-radius:100px;background:rgba(20,11,36,.92);border:1px solid var(--gold-dim);color:var(--lilac);font-size:12.5px;letter-spacing:.12em;opacity:0;pointer-events:none;transition:.4s var(--ease);backdrop-filter:blur(14px)}
+.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);z-index:400;max-width:min(680px,calc(100% - 32px));padding:12px 22px;border-radius:20px;background:rgba(20,11,36,.96);border:1px solid var(--gold-dim);color:var(--lilac);font-size:12.5px;letter-spacing:.08em;line-height:1.8;text-align:center;opacity:0;pointer-events:none;transition:.4s var(--ease);backdrop-filter:blur(14px)}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 /* 灯箱 */
@@ -1180,7 +1180,7 @@ body.is-admin .wall__admin{display:flex}
     toast.textContent = msg;
     toast.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2000);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, String(msg).length > 24 ? 5000 : 2200);
   }
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -1603,6 +1603,12 @@ body.is-admin .wall__admin{display:flex}
       adminMsg.textContent = msg || '';
       adminMsg.className = 'admin__msg' + (isErr ? ' is-err' : '');
     }
+    function showReadyMsg(msg, isErr) {
+      var el = document.getElementById('adminMsg2');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.className = 'admin__msg' + (isErr ? ' is-err' : '');
+    }
     function syncScrollLock() {
       var lb = document.getElementById('lightbox');
       var locked = !panel.hidden || !editBox.hidden || (lb && lb.classList.contains('is-on'));
@@ -1777,7 +1783,13 @@ body.is-admin .wall__admin{display:flex}
       if (!token || working) return;
       var all = Array.prototype.slice.call(fileList || []);
       var files = all.filter(isImageFile);
-      if (!files.length) { showToast(all.length ? '这些文件里没有能用的图片（支持 PNG / JPG / WebP / GIF / BMP / AVIF）' : '没有选到图片'); return; }
+      if (!files.length) {
+        var noImgMsg = all.length ? '这些文件里没有能用的图片（支持 PNG / JPG / WebP / GIF / BMP / AVIF）' : '没有选到图片';
+        showReadyMsg(noImgMsg, true);
+        showToast(noImgMsg);
+        return;
+      }
+      showReadyMsg('正在上传 ' + files.length + ' 张…', false);
       setBusy(true, '正在压缩图片 1 / ' + files.length + '…');
       try {
         var prepared = [], failed = 0;
@@ -1817,9 +1829,13 @@ body.is-admin .wall__admin{display:flex}
           }
         }
         applyNewData(saved);
-        showToast('已上传 ' + newItems.length + ' 张 ✓ GitHub Pages 1–2 分钟后更新' + (failed ? '（' + failed + ' 张没压出来）' : ''));
+        var doneMsg = '已上传 ' + newItems.length + ' 张 ✓ GitHub Pages 1–2 分钟后更新' + (failed ? '（' + failed + ' 张没压出来）' : '');
+        showReadyMsg(doneMsg, false);
+        showToast(doneMsg);
       } catch (err) {
-        showToast('上传失败：' + friendlyError(err));
+        var failMsg = '上传失败：' + friendlyError(err);
+        showReadyMsg(failMsg, true);
+        showToast(failMsg);
       } finally {
         setBusy(false);
         adminFile.value = '';

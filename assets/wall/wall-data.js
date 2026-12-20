@@ -3,7 +3,7 @@
    字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */
 window.YUHENG_WALL = {
   "version": 1,
-  "updatedAt": "2026-12-20T18:16:56.578Z",
+  "updatedAt": "2026-12-20T18:19:46.485Z",
   "items": [
     {
       "id": "w-kq-01",
@@ -48,9 +48,9 @@ window.YUHENG_WALL = {
     {
       "id": "w-mxw642xz-fuxhwn",
       "src": "assets/wall/wall-mxw642xz-5ev0.webp",
-      "title": "QQ图片20240102140454",
+      "title": "芙宁娜奖",
       "note": "",
-      "tag": "",
+      "tag": "游戏截图",
       "w": 1600,
       "h": 900,
       "added": "2026-12-21"

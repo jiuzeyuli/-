@@ -1,9 +1,9 @@
 /* 玉衡小站 · 图片墙数据
-   由「图片墙管理台」(studio.html) 自动生成，也可以直接手改。
+   由网页站长模式 / 图片墙管理台生成，也可以直接手改。
    字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */
 window.YUHENG_WALL = {
   "version": 1,
-  "updatedAt": "2026-12-21T00:56:26+08:00",
+  "updatedAt": "2026-12-20T18:16:56.578Z",
   "items": [
     {
       "id": "w-kq-01",
@@ -43,6 +43,16 @@ window.YUHENG_WALL = {
       "tag": "刻晴",
       "w": 1020,
       "h": 680,
+      "added": "2026-12-21"
+    },
+    {
+      "id": "w-mxw642xz-fuxhwn",
+      "src": "assets/wall/wall-mxw642xz-5ev0.webp",
+      "title": "QQ图片20240102140454",
+      "note": "",
+      "tag": "",
+      "w": 1600,
+      "h": 900,
       "added": "2026-12-21"
     }
   ]

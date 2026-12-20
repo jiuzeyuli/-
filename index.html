@@ -327,12 +327,17 @@ section[id]{scroll-margin-top:92px}
 .wall__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
 .wall__count{margin:0;font-size:11.5px;letter-spacing:.18em;color:var(--muted)}
 .wall__count b{color:var(--gold);font-weight:500;margin:0 .25em}
+.wall__tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wall__filters{display:flex;flex-wrap:wrap;gap:8px}
+.wall__manage{font-size:11px;letter-spacing:.12em;color:var(--muted);border:1px dashed var(--line);border-radius:100px;padding:6px 14px;cursor:pointer;transition:.3s var(--ease);white-space:nowrap}
+.wall__manage:hover{color:var(--gold);border-color:var(--gold-dim);background:rgba(230,200,135,.05)}
+.wall__manage.is-admin{color:#1c1029;font-weight:600;border-color:transparent;background:linear-gradient(135deg,#e6c887,#f4e3b8)}
 .wall__filter{font-size:11.5px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:6px 16px;cursor:pointer;transition:.3s var(--ease)}
 .wall__filter:hover{color:var(--lilac);border-color:rgba(169,124,245,.42);background:rgba(169,124,245,.07)}
 .wall__filter.is-on{color:#1c1029;font-weight:600;border-color:transparent;background:linear-gradient(135deg,#e6c887,#f4e3b8)}
 .wall__grid{columns:3;column-gap:18px}
-.wall__item{display:block;width:100%;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 18px;padding:0;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.025);cursor:zoom-in;position:relative;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;animation:wallIn .7s var(--ease) both}
+.wall__cell{display:block;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 18px;animation:wallIn .7s var(--ease) both}
+.wall__item{display:block;width:100%;margin:0;padding:0;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.025);cursor:zoom-in;position:relative;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
 @keyframes wallIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .wall__item:hover{transform:translateY(-4px);border-color:rgba(230,200,135,.36);box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .wall__pic{position:relative;display:block;overflow:hidden;background:#0a0512}
@@ -342,6 +347,12 @@ section[id]{scroll-margin-top:92px}
 .wall__body{display:block;padding:14px 16px 16px}
 .wall__title{display:block;font-family:var(--serif);font-size:16px;letter-spacing:.12em;line-height:1.55;color:#f6f0ff}
 .wall__note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:12.5px;line-height:1.7;letter-spacing:.04em;color:var(--muted)}
+.wall__admin{display:none;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding:7px 2px 0}
+body.is-admin .wall__admin{display:flex}
+.wall__admin button{font-size:11px;letter-spacing:.05em;padding:4px 11px;border:1px solid var(--line);border-radius:100px;color:var(--lilac);background:rgba(255,255,255,.03);cursor:pointer;transition:.2s}
+.wall__admin button:hover{border-color:var(--gold-dim);color:var(--gold)}
+.wall__admin button:disabled{opacity:.3;cursor:default}
+.wall__admin button[data-admin="del"]{color:#ff9aa8;border-color:rgba(255,130,150,.32)}
 
 /* ============ 找我 ============ */
 .connect{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -403,6 +414,55 @@ section[id]{scroll-margin-top:92px}
 .lightbox__nav--next{right:clamp(8px,2.4vw,30px)}
 .lightbox__counter{margin:10px 0 0;text-align:center;font-size:10.5px;letter-spacing:.32em;color:var(--gold)}
 .lightbox__cap{max-width:min(780px,86vw);line-height:1.8}
+.lightbox__download{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:100px;border:1px solid var(--gold-dim);color:var(--gold);font-size:11px;letter-spacing:.12em;transition:.25s}
+.lightbox__download:hover{background:rgba(230,200,135,.1);color:#fff4d8}
+
+/* ============ 站长模式 ============ */
+.admin{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:clamp(14px,4vw,40px);background:rgba(5,2,10,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-y:auto}
+.admin__box{position:relative;width:min(620px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#160d28,#0c0716);box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.admin__close{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);color:var(--lilac);display:grid;place-items:center;font-size:18px;line-height:1;transition:.25s}
+.admin__close:hover{color:var(--gold);border-color:var(--gold-dim);transform:rotate(90deg)}
+.admin__kicker{margin:0 0 8px;font-size:10px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+.admin__title{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.4vw,30px);letter-spacing:.12em;color:#fbf8ff}
+.admin__lead{margin:0 0 18px;font-size:13px;line-height:2;color:var(--muted)}
+.admin__lead b{color:var(--lilac);font-weight:500}
+.admin__help{margin:0 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:12px;line-height:1.9;color:#c9bcdd}
+.admin__help summary{cursor:pointer;color:var(--gold);letter-spacing:.06em}
+.admin__help ol{margin:10px 0 8px;padding-left:20px}
+.admin__help li{margin:4px 0}
+.admin__help a{color:var(--gold);border-bottom:1px solid var(--gold-dim)}
+.admin__help code{font-family:"Cascadia Mono","Consolas","Microsoft YaHei",monospace;font-size:.92em;color:#e3d2ff;background:rgba(169,124,245,.1);padding:1px 6px;border-radius:5px}
+.admin__help p{margin:6px 0 0;color:var(--muted)}
+.admin__form{display:flex;flex-direction:column;gap:10px}
+.admin__form>label{font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.admin__form input[type="password"]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(8,4,14,.65);color:var(--text);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.admin__form input[type="password"]:focus{border-color:rgba(169,124,245,.65);box-shadow:0 0 0 3px rgba(169,124,245,.13)}
+.admin__check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.admin__check input{accent-color:#a97cf5}
+.admin__submit{align-self:flex-start;border:none;border-radius:100px;padding:11px 24px;font-size:13.5px;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,#a97cf5,#7d56d6);cursor:pointer;font-weight:600;transition:.25s}
+.admin__submit:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(125,86,214,.3)}
+.admin__submit:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.admin__msg{min-height:1.4em;margin:10px 0 0;font-size:12px;line-height:1.8;color:var(--gold)}
+.admin__msg.is-err{color:#ff9aa8}
+.admin__ready-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+.admin__link{font-size:12px;color:var(--muted);border-bottom:1px dotted rgba(169,155,191,.5)}
+.admin__link:hover{color:var(--gold)}
+.admin__logout{border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:12px;color:var(--muted);background:transparent;transition:.2s}
+.admin__logout:hover{color:var(--lilac);border-color:var(--lilac)}
+.admin__tips{margin:0;padding-left:20px;font-size:12.5px;line-height:1.95;color:var(--muted)}
+.admin__edit{position:fixed;inset:0;z-index:310;display:grid;place-items:center;padding:18px;background:rgba(5,2,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-y:auto}
+.admin__box--edit{width:min(520px,100%)}
+.admin__box--edit label{display:block;margin:12px 0 0;font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+.admin__box--edit input,.admin__box--edit textarea{width:100%;margin-top:6px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(8,4,14,.65);color:var(--text);font-size:13.5px;line-height:1.6;outline:none;resize:vertical;font-family:var(--sans)}
+.admin__box--edit input:focus,.admin__box--edit textarea:focus{border-color:rgba(169,124,245,.65);box-shadow:0 0 0 3px rgba(169,124,245,.13)}
+.admin__edit-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.admin__edit-actions button{padding:9px 20px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--lilac);font-size:12.5px;cursor:pointer;transition:.2s}
+.admin__edit-actions button[type="submit"]{background:linear-gradient(135deg,#a97cf5,#7d56d6);border-color:transparent;color:#fff;font-weight:600}
+.admin__edit-actions button:disabled{opacity:.5;cursor:default}
+.admin__busy{position:fixed;inset:0;z-index:320;display:grid;place-items:center;background:rgba(5,2,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.admin__busy>div{display:flex;align-items:center;gap:12px;padding:16px 24px;border-radius:14px;border:1px solid var(--line);background:rgba(18,10,32,.94);font-size:13px;letter-spacing:.1em;color:var(--lilac)}
+.admin__spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(230,200,135,.25);border-top-color:var(--gold);animation:adminSpin .8s linear infinite}
+@keyframes adminSpin{to{transform:rotate(360deg)}}
 
 /* ============ 响应式 ============ */
 @media (max-width:1024px){
@@ -425,7 +485,7 @@ section[id]{scroll-margin-top:92px}
   .gallery__side{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .crop{flex:none;aspect-ratio:2.55/1}
   .wall__grid{columns:2;column-gap:14px}
-  .wall__item{margin-bottom:14px}
+  .wall__cell{margin-bottom:14px}
   .profile__sigil{display:none}
   .uid__sigil{width:132px;height:132px;right:-22px;bottom:-30px}
   .links{grid-template-columns:1fr 1fr}
@@ -459,7 +519,8 @@ section[id]{scroll-margin-top:92px}
   .crop figcaption{left:12px;bottom:10px;font-size:11px}
   .wall__bar{gap:12px;margin-bottom:16px}
   .wall__grid{column-gap:10px}
-  .wall__item{margin-bottom:10px;border-radius:13px}
+  .wall__cell{margin-bottom:10px}
+  .wall__item{border-radius:13px}
   .wall__badge{left:8px;top:8px;font-size:9px;letter-spacing:.12em;padding:2px 8px}
   .wall__body{padding:10px 11px 12px}
   .wall__title{font-size:13.5px;letter-spacing:.06em}
@@ -742,7 +803,7 @@ section[id]{scroll-margin-top:92px}
     </div>
   </section>
 
-  <!-- ================= 图片墙（内容来自 assets/wall/wall-data.js，由 studio.html 管理） ================= -->
+  <!-- ================= 图片墙（内容来自 assets/wall/wall-data.js，站长可在网页里直接上传 / 编辑） ================= -->
   <section class="sec" id="wall" aria-labelledby="wallTitle" hidden>
     <div class="sec__inner">
       <div class="sec-head reveal">
@@ -757,11 +818,14 @@ section[id]{scroll-margin-top:92px}
       <div class="wall reveal">
         <div class="wall__bar">
           <p class="wall__count" id="wallCount"></p>
-          <div class="wall__filters" id="wallFilters" role="group" aria-label="按标签筛选图片墙"></div>
+          <div class="wall__tools">
+            <div class="wall__filters" id="wallFilters" role="group" aria-label="按标签筛选图片墙"></div>
+            <button class="wall__manage" id="wallAdminBtn" type="button" aria-haspopup="dialog">站长入口</button>
+          </div>
         </div>
         <div class="wall__grid" id="wallGrid"></div>
       </div>
-      <p class="gallery__hint reveal">点开可看大图 · 键盘 ← → 翻页 · 都是站长想留下的瞬间</p>
+      <p class="gallery__hint reveal">点开可看大图、下载原图 · 键盘 ← → 翻页 · 都是站长想留下的瞬间</p>
     </div>
   </section>
 
@@ -848,7 +912,7 @@ section[id]{scroll-margin-top:92px}
       <span>© <span id="year">2026</span> 九沢御璃</span>
       <span>粉丝作品 · 非官方站点</span>
       <span>《原神》© miHoYo / HoYoverse</span>
-      <a href="studio.html">图片墙管理</a>
+      <a href="studio.html" id="footAdmin">图片墙管理</a>
       <a href="#top">回到顶部 ↑</a>
     </div>
   </div>
@@ -873,8 +937,77 @@ section[id]{scroll-margin-top:92px}
     <img id="lightboxImg" src="assets/keqing-1600.webp" alt="刻晴官方生日贺图">
     <p class="lightbox__cap" id="lightboxCap">刻晴 · 官方生日贺图</p>
     <p class="lightbox__counter" id="lightboxCounter" hidden></p>
+    <a class="lightbox__download" id="lightboxDownload" href="assets/keqing-1600.webp" download hidden>下载原图 ↓</a>
   </div>
 </div>
+
+<!-- ================= 站长模式：在网页里直接上传 / 编辑 / 删除图片墙 ================= -->
+<div class="admin" id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+  <div class="admin__box">
+    <button class="admin__close" id="adminClose" type="button" aria-label="关闭站长入口">✕</button>
+
+    <div id="adminLogin">
+      <p class="admin__kicker">SITE OWNER</p>
+      <h2 class="admin__title" id="adminTitle">站长入口</h2>
+      <p class="admin__lead">在这里直接给图片墙<b>上传新图、改字、删图、调顺序</b>。改动会提交到 GitHub，1–2 分钟后对所有人生效。</p>
+
+      <details class="admin__help">
+        <summary>第一次用？怎么拿 GitHub 令牌（点开看）</summary>
+        <ol>
+          <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 新建 Fine-grained token</a>（Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token）。</li>
+          <li>Token name 随便写（比如「玉衡小站图片墙」）；Expiration 选个期限（比如 1 年）。</li>
+          <li>Repository access → <b>Only select repositories</b> → 只勾 <code>jiuzeyuli/-</code>。</li>
+          <li>Repository permissions → <b>Contents</b> 选 <b>Read and write</b>（Metadata 会自动带上 Read-only）。</li>
+          <li>Generate token，复制 <code>github_pat_…</code> 开头的那串，粘到下面。</li>
+        </ol>
+        <p>令牌只存在你这台设备的浏览器里，不会发给别人；点「退出站长模式」就会清掉。嫌麻烦也可以用带 <code>repo</code> 范围的 classic token。</p>
+      </details>
+
+      <form class="admin__form" id="adminForm" autocomplete="off">
+        <label for="adminToken">GitHub 令牌</label>
+        <input id="adminToken" name="token" type="password" placeholder="github_pat_… 或 ghp_…" spellcheck="false" autocomplete="off" required>
+        <label class="admin__check"><input type="checkbox" id="adminRemember" checked> 在这台设备上记住（保存在浏览器本地）</label>
+        <button class="admin__submit" type="submit" id="adminSubmit">连接 GitHub</button>
+      </form>
+      <p class="admin__msg" id="adminMsg" role="status"></p>
+    </div>
+
+    <div id="adminReady" hidden>
+      <p class="admin__kicker">OWNER MODE</p>
+      <h2 class="admin__title">站长模式已开启</h2>
+      <p class="admin__lead" id="adminWho"></p>
+      <div class="admin__ready-actions">
+        <button class="admin__submit" id="adminPick" type="button">＋ 上传图片</button>
+        <a class="admin__link" href="studio.html">用本地管理台</a>
+        <button class="admin__logout" id="adminLogout" type="button">退出站长模式</button>
+      </div>
+      <ul class="admin__tips">
+        <li>上传：点「＋ 上传图片」，选几张图（自动压成 WebP，最长边 1600px）；截屏也可以直接 Ctrl+V 粘贴。</li>
+        <li>编辑：每张图的下方有「编辑 / ↑ / ↓ / 删除」。</li>
+        <li>提交后 GitHub Pages 要 1–2 分钟才更新，页面里的图片墙会立刻先变。</li>
+      </ul>
+      <p class="admin__msg" id="adminMsg2" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="admin__edit" id="adminEdit" role="dialog" aria-modal="true" aria-labelledby="adminEditTitle" hidden>
+  <form class="admin__box admin__box--edit" id="adminEditForm">
+    <p class="admin__kicker">EDIT</p>
+    <h2 class="admin__title" id="adminEditTitle">编辑这张图</h2>
+    <label>标题<input id="editTitle" maxlength="60" placeholder="给这张图起个名字"></label>
+    <label>一句话<textarea id="editNote" rows="2" maxlength="200" placeholder="想说的话，会写在图片下面"></textarea></label>
+    <label>标签<input id="editTag" maxlength="24" list="adminTagList" placeholder="刻晴 / 细节 …"></label>
+    <datalist id="adminTagList"></datalist>
+    <div class="admin__edit-actions">
+      <button type="button" id="adminEditCancel">取消</button>
+      <button type="submit" id="adminEditSave">保存并提交</button>
+    </div>
+  </form>
+</div>
+
+<input type="file" id="adminFile" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif" multiple hidden>
+<div class="admin__busy" id="adminBusy" hidden><div><span class="admin__spin" aria-hidden="true"></span><span id="adminBusyText">正在提交…</span></div></div>
 
 <script src="assets/wall/wall-data.js"></script>
 <script>
@@ -1087,6 +1220,7 @@ section[id]{scroll-margin-top:92px}
   var lightboxPrev = document.getElementById('lightboxPrev');
   var lightboxNext = document.getElementById('lightboxNext');
   var lightboxCounter = document.getElementById('lightboxCounter');
+  var lightboxDownload = document.getElementById('lightboxDownload');
   var lastFocus = null;
   var boxItems = [];
   var boxIndex = 0;
@@ -1103,6 +1237,9 @@ section[id]{scroll-margin-top:92px}
     lightboxNext.hidden = !many;
     lightboxCounter.hidden = !many;
     if (many) lightboxCounter.textContent = (boxIndex + 1) + ' / ' + boxItems.length;
+    lightboxDownload.hidden = false;
+    lightboxDownload.href = it.src;
+    lightboxDownload.setAttribute('download', it.name || String(it.src).split('/').pop() || 'image');
   }
   function stepLightbox(delta) {
     if (boxItems.length < 2) return;
@@ -1151,40 +1288,56 @@ section[id]{scroll-margin-top:92px}
 
   /* ---------- 图片墙（数据来自 assets/wall/wall-data.js） ---------- */
   (function () {
-    var data = window.YUHENG_WALL;
-    var list = data && Array.isArray(data.items) ? data.items.filter(function (it) {
-      return it && typeof it.src === 'string' && it.src;
-    }) : [];
     var section = document.getElementById('wall');
     var navLink = document.getElementById('navWall');
     var grid = document.getElementById('wallGrid');
     var filters = document.getElementById('wallFilters');
     var count = document.getElementById('wallCount');
-    if (!list.length || !section || !grid) return;
+    if (!section || !grid) return;
 
+    var list = [];
     var activeTag = '';
     var tags = [];
-    list.forEach(function (it) {
-      var t = (it.tag || '').trim();
-      if (t && tags.indexOf(t) === -1) tags.push(t);
-    });
 
+    function readItems(data) {
+      return data && Array.isArray(data.items) ? data.items.filter(function (it) {
+        return it && typeof it.src === 'string' && it.src;
+      }) : [];
+    }
     function captionOf(it) {
       var cap = it.title || '';
       if (it.note) cap += (cap ? ' · ' : '') + it.note;
       return cap || '图片墙';
     }
+    function downloadNameOf(it) {
+      var base = String(it.src || '').split('?')[0].split('/').pop() || 'image';
+      var dot = base.lastIndexOf('.');
+      var ext = dot >= 0 ? base.slice(dot) : '';
+      var n = String(it.title || '').replace(/[\\/:*?"<>|]+/g, ' ').trim();
+      return n ? n + ext : base;
+    }
     function visibleItems() {
       return list.filter(function (it) { return !activeTag || (it.tag || '').trim() === activeTag; });
+    }
+    function syncTags() {
+      tags = [];
+      list.forEach(function (it) {
+        var t = (it.tag || '').trim();
+        if (t && tags.indexOf(t) === -1) tags.push(t);
+      });
+      if (activeTag && tags.indexOf(activeTag) === -1) activeTag = '';
     }
     function draw() {
       var visible = visibleItems();
       grid.textContent = '';
       visible.forEach(function (it, i) {
+        var cell = document.createElement('div');
+        cell.className = 'wall__cell';
+        cell.style.animationDelay = Math.min(i * 55, 400) + 'ms';
+
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'wall__item';
-        btn.style.animationDelay = Math.min(i * 55, 400) + 'ms';
         btn.setAttribute('aria-label', '查看大图：' + captionOf(it));
 
         var pic = document.createElement('span');
@@ -1223,9 +1376,35 @@ section[id]{scroll-margin-top:92px}
         }
 
         btn.addEventListener('click', function () {
-          openLightbox(visible.map(function (v) { return { src: v.src, caption: captionOf(v) }; }), i);
+          openLightbox(visible.map(function (v) { return { src: v.src, caption: captionOf(v), name: downloadNameOf(v) }; }), i);
         });
-        grid.appendChild(btn);
+        cell.appendChild(btn);
+
+        var admin = document.createElement('div');
+        admin.className = 'wall__admin';
+        function addAdminBtn(label, act, disabled) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('data-admin', act);
+          b.textContent = label;
+          if (disabled) b.disabled = true;
+          return b;
+        }
+        admin.appendChild(addAdminBtn('编辑', 'edit', false));
+        admin.appendChild(addAdminBtn('↑', 'up', i === 0));
+        admin.appendChild(addAdminBtn('↓', 'down', i === visible.length - 1));
+        admin.appendChild(addAdminBtn('删除', 'del', false));
+        admin.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('[data-admin]') : null;
+          if (!b || !window.YuhengAdmin) return;
+          var act = b.getAttribute('data-admin');
+          if (act === 'edit') window.YuhengAdmin.openEdit(it);
+          else if (act === 'del') window.YuhengAdmin.remove(it);
+          else if (act === 'up') window.YuhengAdmin.swap(it, visible[i - 1]);
+          else if (act === 'down') window.YuhengAdmin.swap(it, visible[i + 1]);
+        });
+        cell.appendChild(admin);
+        grid.appendChild(cell);
       });
 
       if (count) {
@@ -1259,11 +1438,545 @@ section[id]{scroll-margin-top:92px}
         filters.appendChild(b);
       });
     }
-    section.hidden = false;
-    if (navLink) navLink.hidden = false;
-    if (tags.length > 1) drawFilters();
-    else if (filters) filters.hidden = true;
-    draw();
+
+    function redraw() {
+      syncTags();
+      if (filters) {
+        if (tags.length > 1) { filters.hidden = false; drawFilters(); }
+        else { filters.hidden = true; filters.textContent = ''; }
+      }
+      draw();
+    }
+
+    function setData(data) {
+      list = readItems(data);
+      if (data && typeof data === 'object') window.YUHENG_WALL = data;
+      var has = list.length > 0;
+      section.hidden = !has;
+      if (navLink) navLink.hidden = !has;
+      redraw();
+    }
+
+    window.YuhengWall = { getList: function () { return list; }, getVisible: visibleItems, setData: setData };
+    setData(window.YUHENG_WALL);
+  })();
+
+  /* ---------- 站长模式：在网页里直接上传 / 编辑 / 删除图片墙 ---------- */
+  (function () {
+    var REPO = 'jiuzeyuli/-';
+    var OWNER = 'jiuzeyuli';
+    var BRANCH = 'main';
+    var DATA_PATH = 'assets/wall/wall-data.js';
+    var TOKEN_KEY = 'yuheng.wall.admin.token';
+    var MAX_SIDE = 1600;
+    var WEBP_QUALITY = 0.86;
+
+    function $(id) { return document.getElementById(id); }
+    var panel = $('adminPanel'), login = $('adminLogin'), ready = $('adminReady');
+    var adminClose = $('adminClose'), adminToken = $('adminToken'), adminRemember = $('adminRemember');
+    var adminForm = $('adminForm'), adminMsg = $('adminMsg'), adminWho = $('adminWho');
+    var adminPick = $('adminPick'), adminLogout = $('adminLogout');
+    var editBox = $('adminEdit'), editForm = $('adminEditForm');
+    var editTitle = $('editTitle'), editNote = $('editNote'), editTag = $('editTag');
+    var editCancel = $('adminEditCancel'), adminTagList = $('adminTagList');
+    var adminBusy = $('adminBusy'), adminBusyText = $('adminBusyText');
+    var adminFile = $('adminFile'), wallAdminBtn = $('wallAdminBtn'), footAdmin = $('footAdmin');
+    if (!panel || !adminForm) return;
+
+    var token = '';
+    var user = '';
+    var editingId = '';
+    var working = false;
+    try {
+      token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '';
+    } catch (e) { token = ''; }
+
+    /* ----- GitHub API 小工具 ----- */
+    function gh(method, path, body, tk) {
+      var headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + (tk || token),
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+      var opts = { method: method || 'GET', headers: headers };
+      if (body !== undefined && body !== null) {
+        headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      return fetch('https://api.github.com' + path, opts).then(function (res) {
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = text ? JSON.parse(text) : null; } catch (e) {}
+          if (!res.ok) {
+            var err = new Error((data && data.message) || ('HTTP ' + res.status));
+            err.status = res.status;
+            throw err;
+          }
+          return data;
+        });
+      });
+    }
+
+    function friendlyError(err) {
+      var status = err && err.status;
+      if (status === 401) return '令牌无效或过期了。退出站长模式，换个新令牌再连。';
+      if (status === 403) return 'GitHub 拒绝了：' + ((err && err.message) || '权限不够或触发了限流') + '（检查令牌的 Contents 是否 Read and write）';
+      if (status === 404) return '找不到仓库或文件：令牌可能没给 ' + REPO + ' 的 Contents 权限。';
+      if (status === 409 || status === 422) return 'GitHub 上的内容刚被别处改过，再点一次试试。';
+      if (err && err.name === 'TypeError') return '连不上 GitHub，检查一下网络再试。';
+      return (err && err.message) || '出错了';
+    }
+
+    function b64ToText(b64) {
+      var bin = atob(String(b64).replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    function bytesToB64(bytes) {
+      var bin = '';
+      for (var i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+    function textToB64(str) { return bytesToB64(new TextEncoder().encode(str)); }
+    function blobToB64(blob) {
+      return new Promise(function (resolve, reject) {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var s = String(fr.result || '');
+          var i = s.indexOf(',');
+          resolve(i >= 0 ? s.slice(i + 1) : s);
+        };
+        fr.onerror = function () { reject(new Error('读取图片失败')); };
+        fr.readAsDataURL(blob);
+      });
+    }
+
+    function parseWallText(text) {
+      var src = String(text || '');
+      var marker = src.indexOf('YUHENG_WALL');
+      var eq = src.indexOf('=', marker >= 0 ? marker : 0);
+      var start = src.indexOf('{', eq >= 0 ? eq : 0);
+      var end = src.lastIndexOf('}');
+      if (start < 0 || end <= start) throw new Error('wall-data.js 格式不对');
+      var obj = JSON.parse(src.slice(start, end + 1));
+      if (!obj || !Array.isArray(obj.items)) throw new Error('wall-data.js 缺少 items');
+      return obj;
+    }
+    var DATA_HEADER = '/* 玉衡小站 · 图片墙数据\n   由网页站长模式 / 图片墙管理台生成，也可以直接手改。\n   字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */\n';
+    function serializeWallData(data) {
+      return DATA_HEADER + 'window.YUHENG_WALL = ' + JSON.stringify(data, null, 2) + ';\n';
+    }
+
+    function fetchWallData(tk) {
+      var q = '/repos/' + REPO + '/contents/' + DATA_PATH + '?ref=' + BRANCH + '&t=' + Date.now();
+      return gh('GET', q, null, tk).then(function (file) {
+        if (!file || typeof file.content !== 'string') throw new Error('读不到 wall-data.js 的内容');
+        return { data: parseWallText(b64ToText(file.content)), sha: file.sha };
+      });
+    }
+    function putWallData(data, sha, message) {
+      data.updatedAt = new Date().toISOString();
+      var body = { message: message, content: textToB64(serializeWallData(data)), branch: BRANCH };
+      if (sha) body.sha = sha;
+      return gh('PUT', '/repos/' + REPO + '/contents/' + DATA_PATH, body);
+    }
+    function deleteRemoteFile(path, message) {
+      return gh('GET', '/repos/' + REPO + '/contents/' + path + '?ref=' + BRANCH + '&t=' + Date.now()).then(function (f) {
+        if (!f || !f.sha) return null;
+        return gh('DELETE', '/repos/' + REPO + '/contents/' + path, { message: message, sha: f.sha, branch: BRANCH });
+      });
+    }
+    function applyNewData(data) {
+      if (data && window.YuhengWall) window.YuhengWall.setData(data);
+    }
+
+    /* ----- 状态与面板 ----- */
+    function setBusy(on, text) {
+      working = !!on;
+      adminBusy.hidden = !on;
+      if (text) adminBusyText.textContent = text;
+    }
+    function showLoginMsg(msg, isErr) {
+      adminMsg.textContent = msg || '';
+      adminMsg.className = 'admin__msg' + (isErr ? ' is-err' : '');
+    }
+    function syncScrollLock() {
+      var lb = document.getElementById('lightbox');
+      var locked = !panel.hidden || !editBox.hidden || (lb && lb.classList.contains('is-on'));
+      document.body.style.overflow = locked ? 'hidden' : '';
+    }
+    function applyAdmin() {
+      var on = !!token;
+      document.body.classList.toggle('is-admin', on);
+      if (wallAdminBtn) {
+        wallAdminBtn.textContent = on ? '站长模式 · 已连接' : '站长入口';
+        wallAdminBtn.classList.toggle('is-admin', on);
+      }
+      login.hidden = on;
+      ready.hidden = !on;
+      if (on) adminWho.textContent = '已连接 GitHub 账号 @' + (user || OWNER) + ' · 改动会直接提交到 ' + REPO + ' 的 main 分支。';
+    }
+    function openPanel() {
+      applyAdmin();
+      panel.hidden = false;
+      syncScrollLock();
+      setTimeout(function () { if (token) adminPick.focus(); else adminToken.focus(); }, 60);
+    }
+    function closePanel() {
+      panel.hidden = true;
+      syncScrollLock();
+    }
+    function openEdit(it) {
+      if (!token) return;
+      editingId = it.id;
+      editTitle.value = it.title || '';
+      editNote.value = it.note || '';
+      editTag.value = it.tag || '';
+      adminTagList.textContent = '';
+      var seen = {};
+      ['刻晴', '细节', '游戏截图'].concat((window.YuhengWall ? window.YuhengWall.getList() : []).map(function (x) { return (x.tag || '').trim(); })).forEach(function (t) {
+        if (t && !seen[t]) { seen[t] = true; var o = document.createElement('option'); o.value = t; adminTagList.appendChild(o); }
+      });
+      editBox.hidden = false;
+      syncScrollLock();
+      setTimeout(function () { editTitle.focus(); }, 40);
+    }
+    function closeEdit() {
+      editBox.hidden = true;
+      editingId = '';
+      syncScrollLock();
+    }
+
+    /* ----- 连接令牌 ----- */
+    async function connectFromForm(e) {
+      if (e) e.preventDefault();
+      if (working) return;
+      var t = (adminToken.value || '').trim();
+      if (!t) { showLoginMsg('先把令牌粘进来。', true); return; }
+      setBusy(true, '正在验证令牌…');
+      try {
+        var me = await gh('GET', '/user', null, t);
+        if (!me || !me.login) throw new Error('这个令牌没有返回账号信息');
+        if (String(me.login).toLowerCase() !== OWNER) throw new Error('这个令牌属于 ' + me.login + '，只有站长 ' + OWNER + ' 的令牌能用。');
+        await gh('GET', '/repos/' + REPO, null, t);
+        await fetchWallData(t);
+        token = t;
+        user = me.login;
+        if (adminRemember.checked) {
+          try { localStorage.setItem(TOKEN_KEY, token); sessionStorage.removeItem(TOKEN_KEY); } catch (e2) {}
+        } else {
+          try { sessionStorage.setItem(TOKEN_KEY, token); localStorage.removeItem(TOKEN_KEY); } catch (e2) {}
+        }
+        adminToken.value = '';
+        showLoginMsg('');
+        applyAdmin();
+        showToast('站长模式已开启 · 点图片下方的按钮就能改');
+      } catch (err) {
+        showLoginMsg(friendlyError(err), true);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function restoreSession() {
+      if (!token) { applyAdmin(); return; }
+      try {
+        var me = await gh('GET', '/user');
+        if (!me || String(me.login).toLowerCase() !== OWNER) throw Object.assign(new Error('账号不对'), { status: 401 });
+        user = me.login;
+        applyAdmin();
+      } catch (err) {
+        if (err && (err.status === 401 || err.status === 403 || err.status === 404)) {
+          token = ''; user = '';
+          try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e2) {}
+        } else {
+          user = user || OWNER;
+        }
+        applyAdmin();
+      }
+    }
+
+    function logout() {
+      token = ''; user = '';
+      try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      applyAdmin();
+      closePanel();
+      showToast('已退出站长模式');
+    }
+
+    /* ----- 图片压缩（上传前） ----- */
+    function loadImageSource(file) {
+      return new Promise(function (resolve, reject) {
+        function fallback() {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('浏览器解不开这张图（格式不支持或文件坏了）')); };
+          img.src = url;
+        }
+        if (typeof createImageBitmap === 'function') {
+          createImageBitmap(file, { imageOrientation: 'from-image' }).then(resolve, fallback);
+        } else {
+          fallback();
+        }
+      });
+    }
+    async function compressImage(file) {
+      var type = String(file.type || '').toLowerCase();
+      if (type === 'image/gif') {
+        var g = await loadImageSource(file);
+        return { blob: file, ext: '.gif', w: g.width || g.naturalWidth || 0, h: g.height || g.naturalHeight || 0 };
+      }
+      var bmp = await loadImageSource(file);
+      var sw = bmp.width || bmp.naturalWidth || 0;
+      var sh = bmp.height || bmp.naturalHeight || 0;
+      if (!sw || !sh) throw new Error('读不到图片尺寸');
+      var scale = Math.min(1, MAX_SIDE / Math.max(sw, sh));
+      var cw = Math.max(1, Math.round(sw * scale));
+      var ch = Math.max(1, Math.round(sh * scale));
+      var canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      var ctx2 = canvas.getContext('2d');
+      if (!ctx2) throw new Error('无法创建画布');
+      ctx2.imageSmoothingEnabled = true;
+      ctx2.imageSmoothingQuality = 'high';
+      ctx2.drawImage(bmp, 0, 0, cw, ch);
+      if (typeof bmp.close === 'function') { try { bmp.close(); } catch (e) {} }
+      var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/webp', WEBP_QUALITY); });
+      canvas.width = 0;
+      canvas.height = 0;
+      if (!blob) throw new Error('浏览器压不出 WebP');
+      return { blob: blob, ext: '.webp', w: cw, h: ch };
+    }
+
+    function isImageFile(file) {
+      if (!file) return false;
+      var t = String(file.type || '').toLowerCase();
+      if (t && t !== 'image/svg+xml') return t.indexOf('image/') === 0;
+      return /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name || '');
+    }
+    function guessTitle(name) {
+      var base = String(name || '').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!base) return '';
+      if (/^(screenshot|screen\s*shot|image|img|photo|untitled|clipboard|wx\s*camera|mmexport|qq|wx|微信图片|截屏|屏幕截图)[\s\d._-]*$/i.test(base)) return '';
+      if (/^[0-9a-f]{16,}$/i.test(base)) return '';
+      return base.length > 36 ? base.slice(0, 36) + '…' : base;
+    }
+    function today() {
+      var d = new Date();
+      return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate();
+    }
+    function uid() { return Math.random().toString(36).slice(2, 8); }
+
+    /* ----- 上传 ----- */
+    async function uploadFiles(fileList) {
+      if (!token || working) return;
+      var all = Array.prototype.slice.call(fileList || []);
+      var files = all.filter(isImageFile);
+      if (!files.length) { showToast(all.length ? '这些文件里没有能用的图片（支持 PNG / JPG / WebP / GIF / BMP / AVIF）' : '没有选到图片'); return; }
+      setBusy(true, '正在压缩图片 1 / ' + files.length + '…');
+      try {
+        var prepared = [], failed = 0;
+        for (var i = 0; i < files.length; i++) {
+          adminBusyText.textContent = '正在压缩图片 ' + (i + 1) + ' / ' + files.length + '…';
+          try {
+            var res = await compressImage(files[i]);
+            prepared.push({ blob: res.blob, ext: res.ext, w: res.w, h: res.h, title: guessTitle(files[i].name || '') });
+          } catch (err) { failed++; }
+        }
+        if (!prepared.length) throw new Error('这些图片都没能压出来');
+
+        var exists = {};
+        (window.YuhengWall ? window.YuhengWall.getList() : []).forEach(function (x) { exists[x.src] = true; });
+        var now = Date.now().toString(36);
+        var newItems = [];
+        for (var j = 0; j < prepared.length; j++) {
+          adminBusyText.textContent = '正在上传图片 ' + (j + 1) + ' / ' + prepared.length + '…';
+          var p = prepared[j];
+          var fname, src;
+          do { fname = 'wall-' + now + '-' + uid().slice(0, 4) + p.ext; src = 'assets/wall/' + fname; } while (exists[src]);
+          exists[src] = true;
+          await gh('PUT', '/repos/' + REPO + '/contents/' + src, { message: '图片墙：上传 ' + fname, content: await blobToB64(p.blob), branch: BRANCH });
+          newItems.push({ id: 'w-' + now + '-' + uid().slice(0, 6), src: src, title: p.title, note: '', tag: '', w: p.w, h: p.h, added: today() });
+        }
+
+        adminBusyText.textContent = '正在更新图片墙数据…';
+        var saved = null;
+        for (var attempt = 0; attempt < 3; attempt++) {
+          var snap = await fetchWallData();
+          var data = snap.data;
+          for (var k = 0; k < newItems.length; k++) data.items.push(newItems[k]);
+          try { await putWallData(data, snap.sha, '图片墙：新增 ' + newItems.length + ' 张图片'); saved = data; break; }
+          catch (err) {
+            if (err && (err.status === 409 || err.status === 422) && attempt < 2) continue;
+            throw err;
+          }
+        }
+        applyNewData(saved);
+        showToast('已上传 ' + newItems.length + ' 张 ✓ GitHub Pages 1–2 分钟后更新' + (failed ? '（' + failed + ' 张没压出来）' : ''));
+      } catch (err) {
+        showToast('上传失败：' + friendlyError(err));
+      } finally {
+        setBusy(false);
+        adminFile.value = '';
+      }
+    }
+
+    /* ----- 编辑 ----- */
+    async function submitEdit(e) {
+      if (e) e.preventDefault();
+      if (working || !editingId) return;
+      var want = { title: editTitle.value.trim(), note: editNote.value.trim(), tag: editTag.value.trim() };
+      setBusy(true, '正在提交修改…');
+      try {
+        var saved = null;
+        for (var attempt = 0; attempt < 3; attempt++) {
+          var snap = await fetchWallData();
+          var target = null;
+          for (var i = 0; i < snap.data.items.length; i++) if (snap.data.items[i].id === editingId) { target = snap.data.items[i]; break; }
+          if (!target) throw new Error('这张图在 GitHub 上找不到了，关掉重新试试。');
+          target.title = want.title;
+          target.note = want.note;
+          target.tag = want.tag;
+          try { await putWallData(snap.data, snap.sha, '图片墙：编辑「' + (want.title || '图片') + '」'); saved = snap.data; break; }
+          catch (err) {
+            if (err && (err.status === 409 || err.status === 422) && attempt < 2) continue;
+            throw err;
+          }
+        }
+        applyNewData(saved);
+        closeEdit();
+        showToast('已提交修改 ✓ 1–2 分钟后线上更新');
+      } catch (err) {
+        showToast('修改失败：' + friendlyError(err));
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    /* ----- 删除 ----- */
+    async function removeItem(it) {
+      if (!token || working) return;
+      var name = it.title ? '「' + it.title + '」' : '这张图片';
+      if (!window.confirm('把' + name + '从图片墙删掉？\n提交后网站和 GitHub 上都会移除它。')) return;
+      setBusy(true, '正在删除…');
+      try {
+        var saved = null, removed = null;
+        for (var attempt = 0; attempt < 3; attempt++) {
+          var snap = await fetchWallData();
+          var idx = -1;
+          for (var i = 0; i < snap.data.items.length; i++) if (snap.data.items[i].id === it.id) { idx = i; break; }
+          if (idx >= 0) {
+            removed = snap.data.items[idx];
+            snap.data.items.splice(idx, 1);
+            try { await putWallData(snap.data, snap.sha, '图片墙：删除' + name); saved = snap.data; }
+            catch (err) {
+              if (err && (err.status === 409 || err.status === 422) && attempt < 2) continue;
+              throw err;
+            }
+          } else {
+            saved = snap.data;
+          }
+          break;
+        }
+        applyNewData(saved);
+        if (removed && removed.src) {
+          try { await deleteRemoteFile(removed.src.split('?')[0], '图片墙：删除图片文件 ' + removed.src.split('/').pop()); }
+          catch (err2) { showToast('图片墙已更新，但图片文件没删掉：' + friendlyError(err2)); }
+        }
+        showToast('已删除' + name + ' ✓ 1–2 分钟后线上更新');
+      } catch (err) {
+        showToast('删除失败：' + friendlyError(err));
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    /* ----- 调顺序：和相邻的可见图片交换位置 ----- */
+    async function swapItems(a, b) {
+      if (!token || working || !a || !b || a.id === b.id) return;
+      setBusy(true, '正在调整顺序…');
+      try {
+        var saved = null;
+        for (var attempt = 0; attempt < 3; attempt++) {
+          var snap = await fetchWallData();
+          var ia = -1, ib = -1;
+          for (var i = 0; i < snap.data.items.length; i++) {
+            if (snap.data.items[i].id === a.id) ia = i;
+            if (snap.data.items[i].id === b.id) ib = i;
+          }
+          if (ia < 0 || ib < 0) throw new Error('这张图在 GitHub 上找不到了，刷新一下页面试试。');
+          var tmp = snap.data.items[ia];
+          snap.data.items[ia] = snap.data.items[ib];
+          snap.data.items[ib] = tmp;
+          try { await putWallData(snap.data, snap.sha, '图片墙：调整图片顺序'); saved = snap.data; break; }
+          catch (err) {
+            if (err && (err.status === 409 || err.status === 422) && attempt < 2) continue;
+            throw err;
+          }
+        }
+        applyNewData(saved);
+        showToast('顺序已调整 ✓');
+      } catch (err) {
+        showToast('调整顺序失败：' + friendlyError(err));
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    /* ----- 事件 ----- */
+    if (wallAdminBtn) wallAdminBtn.addEventListener('click', openPanel);
+    if (footAdmin) footAdmin.addEventListener('click', function (e) { e.preventDefault(); openPanel(); });
+    adminClose.addEventListener('click', closePanel);
+    panel.addEventListener('click', function (e) { if (e.target === panel) closePanel(); });
+    adminForm.addEventListener('submit', connectFromForm);
+    adminPick.addEventListener('click', function () { if (!working) adminFile.click(); });
+    adminFile.addEventListener('change', function () {
+      var f = Array.prototype.slice.call(adminFile.files || []);
+      adminFile.value = '';
+      if (f.length) uploadFiles(f);
+    });
+    adminLogout.addEventListener('click', logout);
+    editForm.addEventListener('submit', submitEdit);
+    editCancel.addEventListener('click', closeEdit);
+    editBox.addEventListener('click', function (e) { if (e.target === editBox) closeEdit(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!editBox.hidden) closeEdit();
+      else if (!panel.hidden) closePanel();
+    });
+    document.addEventListener('paste', function (e) {
+      if (!token || working) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      var cd = e.clipboardData;
+      if (!cd) return;
+      var files = [];
+      if (cd.files && cd.files.length) files = Array.prototype.slice.call(cd.files);
+      else if (cd.items) {
+        for (var i = 0; i < cd.items.length; i++) {
+          if (String(cd.items[i].type || '').indexOf('image/') === 0) {
+            var f = cd.items[i].getAsFile();
+            if (f) files.push(f);
+          }
+        }
+      }
+      files = files.filter(isImageFile);
+      if (files.length) { e.preventDefault(); uploadFiles(files); }
+    });
+
+    window.YuhengAdmin = {
+      openEdit: openEdit,
+      remove: removeItem,
+      swap: swapItems,
+      isAdmin: function () { return !!token; }
+    };
+
+    restoreSession();
   })();
 
   /* ---------- 生日倒计时 ---------- */

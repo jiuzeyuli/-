@@ -1,0 +1,49 @@
+/* 玉衡小站 · 图片墙数据
+   由「图片墙管理台」(studio.html) 自动生成，也可以直接手改。
+   字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */
+window.YUHENG_WALL = {
+  "version": 1,
+  "updatedAt": "2026-12-21T00:56:26+08:00",
+  "items": [
+    {
+      "id": "w-kq-01",
+      "src": "assets/wall/keqing-raise.webp",
+      "title": "抬眸",
+      "note": "雷霆落尽之后，她眼里的光还在。",
+      "tag": "刻晴",
+      "w": 1120,
+      "h": 1400,
+      "added": "2026-12-21"
+    },
+    {
+      "id": "w-kq-02",
+      "src": "assets/wall/keqing-hairpin.webp",
+      "title": "发间金饰",
+      "note": "金叶、白花，和一缕紫色的长发。",
+      "tag": "细节",
+      "w": 600,
+      "h": 600,
+      "added": "2026-12-21"
+    },
+    {
+      "id": "w-kq-03",
+      "src": "assets/wall/keqing-gloves.webp",
+      "title": "止于唇边的笑",
+      "note": "手套上的金线，是玉衡星少见的柔和。",
+      "tag": "细节",
+      "w": 900,
+      "h": 600,
+      "added": "2026-12-21"
+    },
+    {
+      "id": "w-kq-04",
+      "src": "assets/wall/keqing-sleeve.webp",
+      "title": "裙摆与花",
+      "note": "白金花饰落在紫色裙摆上。",
+      "tag": "刻晴",
+      "w": 1020,
+      "h": 680,
+      "added": "2026-12-21"
+    }
+  ]
+};

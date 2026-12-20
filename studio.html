@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>图片墙管理台 · 玉衡小站</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio/studio.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html" title="回到玉衡小站">
+    <span class="brand__mark" aria-hidden="true"><span>刻</span></span>
+    <span class="brand__text">
+      <span class="brand__cn">玉衡小站</span>
+      <span class="brand__en">图片墙管理台 · 站长专用</span>
+    </span>
+  </a>
+  <div class="topbar__actions">
+    <span class="state" id="saveState">未连接站点文件夹</span>
+    <button class="btn" id="btnDiscard" type="button" hidden>放弃更改</button>
+    <button class="btn btn--solid" id="btnSave" type="button" disabled>保存更改</button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 欢迎 / 选文件夹 ================= -->
+  <section class="welcome" id="welcome">
+    <p class="welcome__kicker">YUHENG XING · PHOTO WALL STUDIO</p>
+    <h1>把想留的瞬间，挂上图片墙。</h1>
+    <p class="welcome__lead">这里是「刻晴 · 玉衡小站」图片墙的管理台：加图、删图、写一句话、调顺序，都在这一页完成。<br>改完保存，再去 GitHub Desktop 推送，线上就更新了。</p>
+
+    <div class="steps">
+      <div class="step">
+        <b>01 · 选文件夹</b>
+        <span>选 <code>E:\本地github\-</code>，里面有 <code>index.html</code> 的那个文件夹。</span>
+      </div>
+      <div class="step">
+        <b>02 · 整理图片墙</b>
+        <span>添加图片、改标题和标签。图片会自动压成 WebP，不用自己动手。</span>
+      </div>
+      <div class="step">
+        <b>03 · 保存并上线</b>
+        <span>点「保存更改」写进本地，再用 GitHub Desktop <strong>Commit → Push</strong>。</span>
+      </div>
+    </div>
+
+    <div class="choose-row">
+      <button class="btn btn--solid btn--big" id="btnPick" type="button">选择站点文件夹…</button>
+      <button class="btn btn--ghost btn--big" id="btnResume" type="button" hidden>继续上次的文件夹</button>
+    </div>
+    <p class="hintline" id="pickHint">请用 Edge 或 Chrome 打开本页 · 只在你电脑本地读写 · 需要时浏览器会再次请求授权</p>
+    <p class="hintline" id="resumeHint" hidden></p>
+
+    <p class="compat" id="compat" hidden></p>
+    <noscript><p class="compat">这个小工具需要开启 JavaScript 才能使用。</p></noscript>
+  </section>
+
+  <!-- ================= 工作区 ================= -->
+  <section class="workspace" id="workspace" hidden>
+    <div class="ws-head">
+      <div>
+        <p class="ws-kicker">PHOTO WALL</p>
+        <h1 class="ws-title">图片墙 <span id="countLabel">共 0 张</span></h1>
+      </div>
+      <div class="ws-side">
+        <span class="ws-connected" id="rootLabel">已连接站点文件夹</span>
+        <button class="mini" id="btnSwitch" type="button">更换文件夹…</button>
+        <a class="mini" href="index.html" target="_blank" rel="noopener">本地预览 ↗</a>
+        <a class="mini" href="https://jiuzeyuli.github.io/-/" target="_blank" rel="noopener">线上站点 ↗</a>
+      </div>
+    </div>
+
+    <ol class="flowbar">
+      <li><b>1</b><span>添加 / 编辑图片</span></li>
+      <li><b>2</b><span>点右上角「保存更改」</span></li>
+      <li><b>3</b><span>GitHub Desktop：Commit → Push，等 1–2 分钟</span></li>
+    </ol>
+
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="添加图片：点击选图，或把图片拖到这里">
+      <span class="dropzone__plus" aria-hidden="true">＋</span>
+      <span class="dropzone__text">
+        <strong>添加图片</strong>
+        <span>点击选图 · 拖进来 · 也可以直接 Ctrl+V 粘贴截图</span>
+      </span>
+      <small class="dropzone__tip">自动压成 WebP<br>最长边 1600px</small>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty__mark" aria-hidden="true">＋</div>
+      <p class="empty__title">图片墙还空着。</p>
+      <p class="empty__sub">点上面的「添加图片」，挂上第一张吧。</p>
+    </div>
+
+    <details class="publish">
+      <summary>保存之后怎么上线？（点开看步骤）</summary>
+      <div class="publish__body">
+        <p>「保存更改」只写入你电脑上的文件夹，线上还不会变。推送到 GitHub 要用 GitHub Desktop：</p>
+        <ol>
+          <li>打开 <strong>GitHub Desktop</strong>，左侧选仓库 <code>jiuzeyuli/-</code>，它会自动看到刚改的文件。</li>
+          <li>在左下角填一句 Summary（例如「新增图片墙」），点 <strong>Commit to main</strong>。</li>
+          <li>点上方 <strong>Push origin</strong>，等 1–2 分钟，刷新 <a href="https://jiuzeyuli.github.io/-/" target="_blank" rel="noopener">线上站点</a> 就能看到。</li>
+        </ol>
+        <p class="publish__note">没找到 GitHub Desktop？在桌面或开始菜单搜它。GitHub Desktop 里没看到改动的话：确认连接的文件夹是 <code>E:\本地github\-</code>，并且已经点过「保存更改」。线上没变？多半是还没 Push，再等一会儿刷新。</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>玉衡小站 · 图片墙管理台</span>
+  <span>改完记得保存，再去 GitHub Desktop 推送。</span>
+</footer>
+
+<datalist id="tagList"></datalist>
+<input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif" multiple hidden>
+
+<div class="dropoverlay" id="dropOverlay" hidden>
+  <div class="dropoverlay__box">
+    <span class="dropoverlay__mark" aria-hidden="true">＋</span>
+    <p>松手 —— 把图片放进图片墙</p>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden>
+  <div class="busy__box">
+    <span class="busy__spin" aria-hidden="true"></span>
+    <span id="busyText">正在处理图片…</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="studio/studio-core.js"></script>
+<script src="studio/studio.js"></script>
+</body>
+</html>

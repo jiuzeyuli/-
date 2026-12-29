@@ -3,7 +3,7 @@
    字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */
 window.YUHENG_WALL = {
   "version": 1,
-  "updatedAt": "2026-12-22T12:29:21.862Z",
+  "updatedAt": "2026-12-29T15:47:03.220Z",
   "items": [
     {
       "id": "w-kq-01",
@@ -64,6 +64,16 @@ window.YUHENG_WALL = {
       "w": 1600,
       "h": 900,
       "added": "2026-12-22"
+    },
+    {
+      "id": "w-my8vpzne-g237qr",
+      "src": "assets/wall/wall-my8vpzne-lfbp.webp",
+      "title": "VFNOJ]Z`(9({$0WLO0 T)XE",
+      "note": "",
+      "tag": "",
+      "w": 886,
+      "h": 1280,
+      "added": "2026-12-29"
     }
   ]
 };

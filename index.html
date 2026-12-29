@@ -113,7 +113,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand__text{display:flex;flex-direction:column;line-height:1.25}
 .brand__cn{font-family:var(--serif);font-size:17px;letter-spacing:.22em;color:var(--lilac)}
 .brand__en{font-size:9px;letter-spacing:.38em;color:var(--muted);text-transform:uppercase}
-.nav__links{display:flex;align-items:center;gap:34px}
+.nav__links{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
 .nav__links a{position:relative;font-size:13.5px;letter-spacing:.18em;color:var(--muted);padding:6px 0;transition:color .3s}
 .nav__links a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition:width .45s var(--ease),left .45s var(--ease)}
 .nav__links a:hover,.nav__links a.is-active{color:var(--lilac)}
@@ -332,6 +332,9 @@ section[id]{scroll-margin-top:92px}
 .wall__manage{font-size:11px;letter-spacing:.12em;color:var(--muted);border:1px dashed var(--line);border-radius:100px;padding:6px 14px;cursor:pointer;transition:.3s var(--ease);white-space:nowrap}
 .wall__manage:hover{color:var(--gold);border-color:var(--gold-dim);background:rgba(230,200,135,.05)}
 .wall__manage.is-admin{color:#1c1029;font-weight:600;border-color:transparent;background:linear-gradient(135deg,#e6c887,#f4e3b8)}
+.wall__manage--rand{display:inline-flex;align-items:center;gap:6px;border-style:solid;border-color:rgba(169,124,245,.36);color:var(--lilac)}
+.wall__manage--rand:hover{color:#fff;border-color:rgba(169,124,245,.65);background:rgba(169,124,245,.14)}
+.wall__manage--rand svg{flex:none;opacity:.8}
 .wall__filter{font-size:11.5px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:6px 16px;cursor:pointer;transition:.3s var(--ease)}
 .wall__filter:hover{color:var(--lilac);border-color:rgba(169,124,245,.42);background:rgba(169,124,245,.07)}
 .wall__filter.is-on{color:#1c1029;font-weight:600;border-color:transparent;background:linear-gradient(135deg,#e6c887,#f4e3b8)}
@@ -464,6 +467,115 @@ body.is-admin .wall__admin{display:flex}
 .admin__spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(230,200,135,.25);border-top-color:var(--gold);animation:adminSpin .8s linear infinite}
 @keyframes adminSpin{to{transform:rotate(360deg)}}
 
+/* ============ 今日签 ============ */
+.sign{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.sign__card{position:relative;overflow:hidden;padding:clamp(26px,3.6vw,46px);border-radius:20px;display:flex;flex-direction:column;min-height:300px}
+.sign__card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(214,192,255,.09);border-radius:12px;pointer-events:none}
+.sign__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(26px,3vw,40px);font-size:10.5px;letter-spacing:.28em;color:#8d7ea6;text-transform:uppercase}
+.sign__top b{color:var(--gold);font-weight:500;letter-spacing:.2em}
+.sign__text{margin:0;font-family:var(--serif);font-size:clamp(21px,2.7vw,32px);line-height:1.9;letter-spacing:.06em;color:#f6f1ff;text-wrap:balance;flex:1;display:flex;align-items:center}
+.sign__text.is-out{opacity:0;transform:translateY(8px);filter:blur(3px)}
+.sign__text{transition:opacity .45s ease,transform .45s var(--ease),filter .45s}
+.sign__text span{display:block}
+.sign__meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:24px}
+.sign__from{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.sign__from small{display:block;margin-top:4px;font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.sign__seal{flex:none;width:62px;height:62px;border-radius:7px;display:grid;place-items:center;font-family:var(--serif);font-size:25px;line-height:1;letter-spacing:0;writing-mode:vertical-rl;color:#ffe7ec;background:linear-gradient(145deg,rgba(178,52,66,.92),rgba(122,26,44,.95));border:1px solid rgba(255,190,190,.35);box-shadow:0 10px 30px rgba(120,20,40,.4),inset 0 0 0 2px rgba(255,220,220,.12);transform:rotate(-5deg);user-select:none}
+.sign__card.is-fresh .sign__seal{animation:sealIn .6s var(--ease) both}
+@keyframes sealIn{0%{transform:scale(1.5) rotate(8deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-5deg);opacity:1}}
+.sign__side{display:flex;flex-direction:column;gap:14px}
+.sign__note{padding:24px 26px;border-radius:20px;flex:1}
+.sign__note h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.12em;color:#f6f1ff;margin:10px 0 8px}
+.sign__note p{margin:0;font-size:13px;line-height:1.95;color:var(--muted)}
+.sign__note p b{color:var(--lilac);font-weight:500}
+.sign__actions{display:flex;gap:10px;flex-wrap:wrap}
+.sign__action{flex:1;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:100px;font-size:12.5px;letter-spacing:.12em;transition:.3s var(--ease);white-space:nowrap}
+.sign__action--solid{background:linear-gradient(135deg,#e6c887,#f4e3b8);color:#1c1029;font-weight:600}
+.sign__action--solid:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(230,200,135,.24)}
+.sign__action--ghost{border:1px solid var(--line);color:var(--muted)}
+.sign__action--ghost:hover{color:var(--gold);border-color:var(--gold-dim);background:rgba(230,200,135,.05)}
+.sign__action svg{width:14px;height:14px;flex:none}
+.sign__date{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.sign__date b{color:var(--gold);font-weight:500}
+
+/* ============ 刻晴小问答 ============ */
+.quiz{max-width:860px;margin:0 auto}
+.quiz__box{padding:clamp(24px,3.6vw,42px);border-radius:22px;position:relative;overflow:hidden}
+.quiz__intro{text-align:center;padding:6px 0 4px}
+.quiz__badge{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.3em;color:var(--gold);border:1px dashed rgba(230,200,135,.34);border-radius:100px;padding:6px 16px;text-transform:uppercase}
+.quiz__title{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:.12em;color:#fbf8ff;margin:18px 0 10px}
+.quiz__lead{margin:0 auto;max-width:540px;font-size:13.5px;line-height:2;color:var(--muted)}
+.quiz__stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:24px 0 4px;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.quiz__stats b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--gold);font-weight:500;margin-bottom:2px}
+.quiz__body{margin-top:26px}
+.quiz__bar{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+.quiz__bar b{color:var(--gold);font-weight:500}
+.quiz__track{height:2px;background:rgba(214,192,255,.12);border-radius:2px;overflow:hidden;margin-bottom:26px}
+.quiz__track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));transition:width .5s var(--ease)}
+.quiz__q{margin:0 0 20px;font-family:var(--serif);font-size:clamp(18px,2.4vw,25px);line-height:1.75;letter-spacing:.05em;color:#f6f1ff;font-weight:600}
+.quiz__tag{display:inline-block;margin:0 0 12px;font-size:10px;letter-spacing:.24em;color:var(--violet);border:1px solid rgba(169,124,245,.34);border-radius:100px;padding:3px 11px}
+.quiz__opts{display:grid;gap:10px}
+.quiz__opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#d9cdec;font-size:14px;line-height:1.65;letter-spacing:.03em;transition:.25s var(--ease)}
+.quiz__opt:hover:not(:disabled){border-color:rgba(169,124,245,.5);background:rgba(169,124,245,.08);transform:translateX(3px)}
+.quiz__opt:disabled{cursor:default}
+.quiz__opt i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:13px;color:var(--gold);border:1px solid var(--gold-dim);background:rgba(230,200,135,.05)}
+.quiz__opt.is-correct{border-color:rgba(120,220,180,.6);background:rgba(70,190,150,.12);color:#eafff7}
+.quiz__opt.is-correct i{border-color:rgba(120,220,180,.6);color:#9ff0d2;background:rgba(70,190,150,.16)}
+.quiz__opt.is-wrong{border-color:rgba(255,130,150,.55);background:rgba(255,110,130,.09);color:#ffe4e9}
+.quiz__opt.is-wrong i{border-color:rgba(255,130,150,.55);color:#ffb3bf;background:rgba(255,110,130,.14)}
+.quiz__why{margin:16px 0 0;padding:14px 18px;border-left:2px solid var(--gold-dim);border-radius:0 10px 10px 0;background:rgba(230,200,135,.05);font-size:12.5px;line-height:1.95;color:#cfc1e4}
+.quiz__why b{color:var(--gold);font-weight:500}
+.quiz__next{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 26px;border-radius:100px;font-size:13px;letter-spacing:.1em;font-weight:600;color:#12081f;background:linear-gradient(120deg,#c9a9ff,#9a6cf0 55%,#7b52d0);transition:.3s var(--ease)}
+.quiz__next:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(140,92,230,.36)}
+.quiz__next svg{width:15px;height:15px}
+.quiz__result{text-align:center;padding:8px 0 2px}
+.quiz__result .quiz__badge{color:var(--gold)}
+.quiz__score{font-family:var(--serif);font-size:clamp(44px,7vw,64px);line-height:1.1;font-weight:700;color:#fbf8ff;letter-spacing:.02em;margin:20px 0 4px}
+.quiz__score small{font-size:.36em;color:var(--muted);font-weight:400;letter-spacing:.1em;margin-left:4px}
+.quiz__rank{display:inline-block;margin:8px 0 6px;font-family:var(--serif);font-size:clamp(20px,2.8vw,28px);letter-spacing:.22em;color:var(--gold);padding:0 18px}
+.quiz__comment{max-width:520px;margin:12px auto 0;font-family:var(--kai);font-size:16.5px;line-height:2;color:#d9cdec}
+.quiz__review{text-align:left;max-width:560px;margin:26px auto 0;padding:16px 20px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.02);font-size:12.5px;line-height:1.9;color:var(--muted)}
+.quiz__review summary{cursor:pointer;color:var(--gold);letter-spacing:.08em;font-size:12px}
+.quiz__review li{margin:8px 0;list-style:none;padding-left:16px;position:relative}
+.quiz__review li::before{content:"·";position:absolute;left:2px;color:var(--gold)}
+.quiz__review li b{color:var(--lilac);font-weight:500}
+.quiz__review ul{margin:10px 0 0;padding:0}
+.quiz__result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.quiz__result-actions .sign__action{flex:none}
+
+/* 结果卡片（画布晚点生成，先留好弹层） */
+.quiz-result-card{position:fixed;inset:0;z-index:330;display:grid;place-items:center;padding:18px;background:rgba(5,2,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-y:auto}
+.quiz-result-card__box{position:relative;max-width:100%;text-align:center}
+.quiz-result-card__box img{max-width:min(440px,88vw);max-height:78vh;border-radius:14px;border:1px solid rgba(230,200,135,.3);box-shadow:0 40px 120px rgba(0,0,0,.7);margin:0 auto}
+.quiz-result-card__tip{margin:12px 0 14px;font-size:11.5px;letter-spacing:.12em;color:var(--muted)}
+.quiz-result-card__actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.quiz-result-card__close{position:absolute;right:-8px;top:-8px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(14,8,26,.92);color:var(--lilac);display:grid;place-items:center;font-size:16px;line-height:1}
+.quiz-result-card__close:hover{color:var(--gold);border-color:var(--gold-dim)}
+.quiz-result-card__actions button{padding:10px 22px;border-radius:100px;font-size:12.5px;letter-spacing:.08em;transition:.25s}
+.quiz-result-card__actions .is-primary{background:linear-gradient(135deg,#e6c887,#f4e3b8);color:#1c1029;font-weight:600}
+.quiz-result-card__actions .is-ghost{border:1px solid var(--line);color:var(--lilac);background:rgba(14,8,26,.7)}
+.quiz-result-card__actions .is-ghost:hover{border-color:var(--gold-dim);color:var(--gold)}
+
+/* ============ 留言板 ============ */
+.guestbook{max-width:940px;margin:0 auto}
+.guestbook__box{padding:clamp(18px,2.6vw,30px);border-radius:22px;min-height:200px}
+.guestbook__box.is-loading{display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.16em}
+.guestbook__spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(230,200,135,.25);border-top-color:var(--gold);animation:adminSpin .8s linear infinite;margin:0 auto 12px}
+.guestbook__empty{text-align:center;padding:14px 6px 6px}
+.guestbook__empty h3{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.12em;color:#f6f1ff;margin:14px 0 8px}
+.guestbook__empty p{max-width:520px;margin:0 auto 8px;font-size:13px;line-height:2;color:var(--muted)}
+.guestbook__empty p b{color:var(--lilac);font-weight:500}
+.guestbook__empty a{color:var(--gold);border-bottom:1px solid var(--gold-dim)}
+.guestbook__empty code{font-family:"Cascadia Mono","Consolas","Microsoft YaHei",monospace;font-size:.92em;color:#e3d2ff;background:rgba(169,124,245,.1);padding:1px 6px;border-radius:5px}
+.guestbook__steps{display:inline-block;text-align:left;margin:14px auto 4px;padding:16px 22px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.02);font-size:12.5px;line-height:2.05;color:#cfc1e4}
+.guestbook__steps ol{margin:0;padding-left:20px}
+.guestbook__steps a{color:var(--gold);border-bottom:1px solid var(--gold-dim)}
+.guestbook__foot{margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.guestbook__foot a{color:var(--muted);border-bottom:1px dotted rgba(169,155,191,.5)}
+.guestbook__foot a:hover{color:var(--gold)}
+.guestbook .giscus{{margin-top:4px}}
+.guestbook .giscus-frame{width:100%;border:0}
+
 /* ============ 响应式 ============ */
 @media (max-width:1024px){
   .hero__inner{grid-template-columns:1fr;gap:56px;text-align:center}
@@ -521,6 +633,13 @@ body.is-admin .wall__admin{display:flex}
   .wall__grid{column-gap:10px}
   .wall__cell{margin-bottom:10px}
   .wall__item{border-radius:13px}
+  .sign{grid-template-columns:1fr}
+  .sign__top{flex-wrap:wrap;row-gap:5px}
+  .sign__top>span:first-child,.sign__date{white-space:nowrap}
+  .sign__seal{width:54px;height:54px;font-size:22px}
+  .quiz__opt{padding:13px 15px;font-size:13px;gap:10px}
+  .quiz__result-actions .sign__action{flex:1;min-width:140px}
+  .guestbook__steps{padding:14px 16px;font-size:12px}
   .wall__badge{left:8px;top:8px;font-size:9px;letter-spacing:.12em;padding:2px 8px}
   .wall__body{padding:10px 11px 12px}
   .wall__title{font-size:13.5px;letter-spacing:.06em}
@@ -568,7 +687,9 @@ body.is-admin .wall__admin{display:flex}
       <a href="#voice">语录</a>
       <a href="#letter">来信</a>
       <a href="#gallery">图集</a>
-      <a href="#wall" id="navWall" hidden>图片墙</a>
+      <a href="#wall" id="navWall">图片墙</a>
+      <a href="#quiz">问答</a>
+      <a href="#guestbook">留言</a>
       <a href="#connect">找我</a>
     </nav>
     <a class="nav__bili" href="https://space.bilibili.com/415854359" target="_blank" rel="noopener noreferrer">
@@ -820,6 +941,10 @@ body.is-admin .wall__admin{display:flex}
           <p class="wall__count" id="wallCount"></p>
           <div class="wall__tools">
             <div class="wall__filters" id="wallFilters" role="group" aria-label="按标签筛选图片墙"></div>
+            <button class="wall__manage wall__manage--rand" id="wallRandom" type="button" title="从图片墙里随机挑一张看大图">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+              随便逛一张
+            </button>
             <button class="wall__manage" id="wallAdminBtn" type="button" aria-haspopup="dialog">站长入口</button>
           </div>
         </div>
@@ -829,11 +954,172 @@ body.is-admin .wall__admin{display:flex}
     </div>
   </section>
 
+  <!-- ================= 今日签（每天一句刻晴的话，同一天固定） ================= -->
+  <section class="sec sec--alt" id="sign" aria-labelledby="signTitle">
+    <div class="sec__inner">
+      <div class="sec-head reveal">
+        <span class="sec-head__num">06</span>
+        <div>
+          <p class="sec-head__en">Daily Sign</p>
+          <h2 class="sec-head__title" id="signTitle">今日签</h2>
+        </div>
+        <span class="sec-head__rule"></span>
+      </div>
+
+      <div class="sign reveal">
+        <article class="panel sign__card" id="signCard" aria-live="polite">
+          <div class="sign__top">
+            <span>玉衡 · 今日一签</span>
+            <span class="sign__date" id="signDate"></span>
+          </div>
+          <p class="sign__text" id="signText"></p>
+          <div class="sign__meta">
+            <span class="sign__from" id="signFrom"></span>
+            <span class="sign__seal" id="signSeal" aria-hidden="true">刻晴</span>
+          </div>
+        </article>
+
+        <div class="sign__side">
+          <div class="panel sign__note">
+            <p class="eyebrow" style="font-size:10px;letter-spacing:.34em">Note</p>
+            <h3>怎么解这一签</h3>
+            <p>每天零点换一签，<b>同一天打开是同一句</b>。它不是算命，只是玉衡星随手递来的一句话 —— 顺的话就收下，不顺的话，就当她催你今日事今日毕。</p>
+          </div>
+          <div class="sign__actions">
+            <button class="sign__action sign__action--solid" id="signRedraw" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11A8 8 0 0 0 6.3 6.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 13.7 4.7L20 15.5M20 20v-4.5h-4.5"/></svg>
+              再抽一签
+            </button>
+            <button class="sign__action sign__action--ghost" id="signCopy" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></svg>
+              复刻这一签
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="gallery__hint reveal" id="signHint">签文按出处标注：「语音 / 来信 / 文本」来自游戏原文，「转述」是流传中的原话大意，「本站寄语 · 仿刻晴语气」是小站仿她的语气写的、不是官方台词；再抽只换今天剩下的签，不跨天记数。</p>
+    </div>
+  </section>
+
+  <!-- ================= 刻晴小问答 ================= -->
+  <section class="sec" id="quiz" aria-labelledby="quizTitle">
+    <div class="sec__inner">
+      <div class="sec-head reveal">
+        <span class="sec-head__num">07</span>
+        <div>
+          <p class="sec-head__en">Quiz</p>
+          <h2 class="sec-head__title" id="quizTitle">刻晴小问答</h2>
+        </div>
+        <span class="sec-head__rule"></span>
+      </div>
+
+      <div class="quiz reveal">
+        <div class="panel quiz__box" id="quizBox">
+          <!-- 开始屏 -->
+          <div class="quiz__intro" id="quizIntro">
+            <span class="quiz__badge">玉衡星认证 · 初级</span>
+            <h3 class="quiz__title">你真的认得刻晴吗？</h3>
+            <p class="quiz__lead">十道小题，从称号、命之座到她的信念。每答一题都会告诉你为什么，答完给一个属于你的称号，还能生成一张小卡片存下来。</p>
+            <div class="quiz__stats">
+              <span><b>10</b>道题</span>
+              <span><b>4</b>选 1</span>
+              <span><b>3</b>分钟以内</span>
+            </div>
+            <div class="quiz__result-actions">
+              <button class="sign__action sign__action--solid" id="quizStart" type="button" style="flex:none">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3 4 14h6l-1 7 10-11h-6l1-7Z"/></svg>
+                开始答题
+              </button>
+            </div>
+          </div>
+
+          <!-- 答题屏 -->
+          <div class="quiz__body" id="quizPlay" hidden>
+            <div class="quiz__bar">
+              <span>第 <b id="quizNo">01</b> / <b>10</b> 题</span>
+              <span>已答对 <b id="quizRight">0</b> 题</span>
+            </div>
+            <div class="quiz__track"><i id="quizProgress"></i></div>
+            <span class="quiz__tag" id="quizTag"></span>
+            <h3 class="quiz__q" id="quizQ"></h3>
+            <div class="quiz__opts" id="quizOpts" role="group" aria-label="选项"></div>
+            <p class="quiz__why" id="quizWhy" hidden></p>
+            <button class="quiz__next" id="quizNext" type="button" hidden>
+              <span id="quizNextText">下一题</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <!-- 结果屏 -->
+          <div class="quiz__result" id="quizResult" hidden>
+            <span class="quiz__badge">玉衡星认证</span>
+            <p class="quiz__score" id="quizScore"></p>
+            <p class="quiz__rank" id="quizRank"></p>
+            <p class="quiz__comment" id="quizComment"></p>
+            <details class="quiz__review" id="quizReview">
+              <summary>看看哪题没答对</summary>
+              <ul id="quizReviewList"></ul>
+            </details>
+            <div class="quiz__result-actions">
+              <button class="sign__action sign__action--solid" id="quizCard" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.4"/></svg>
+                生成认证卡片
+              </button>
+              <button class="sign__action sign__action--ghost" id="quizRetry" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11A8 8 0 0 0 6.3 6.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 13.7 4.7L20 15.5M20 20v-4.5h-4.5"/></svg>
+                再答一次
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="gallery__hint reveal" style="text-align:center">题目与解析整理自《原神》游戏内文本、官方角色资料；纯属粉丝娱乐，与米哈游无关</p>
+    </div>
+  </section>
+
+  <!-- ================= 留言板（giscus · GitHub Discussions；配置在 assets/site-config.js） ================= -->
+  <section class="sec sec--alt" id="guestbook" aria-labelledby="guestbookTitle">
+    <div class="sec__inner">
+      <div class="sec-head reveal">
+        <span class="sec-head__num">08</span>
+        <div>
+          <p class="sec-head__en">Guestbook</p>
+          <h2 class="sec-head__title" id="guestbookTitle">留言板</h2>
+        </div>
+        <span class="sec-head__rule"></span>
+      </div>
+
+      <div class="guestbook reveal">
+        <div class="panel guestbook__box" id="giscusBox">
+          <div class="guestbook__empty" id="guestbookEmpty" hidden>
+            <h3>留言板还差一把钥匙</h3>
+            <p>这里用 GitHub Discussions 收留言，需要站长在 GitHub 上点两下开启，<b>访客不用 GitHub 也能看到别人写了什么</b>（想留言的话要登录 GitHub）。</p>
+            <div class="guestbook__steps">
+              <b style="color:var(--gold);letter-spacing:.1em">站长开启步骤</b>
+              <ol>
+                <li>打开仓库 <a href="https://github.com/jiuzeyuli/-/settings" target="_blank" rel="noopener noreferrer">jiuzeyuli/- → Settings → Features</a>，勾上 <b>Discussions</b>。</li>
+                <li>打开 <a href="https://github.com/apps/giscus" target="_blank" rel="noopener noreferrer">giscus App</a>，点 Install → 只授权 <code>jiuzeyuli/-</code>。</li>
+                <li>打开 <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener noreferrer">giscus.app</a> 填仓库名，生成 <code>data-repo-id</code> 和 <code>data-category-id</code>。</li>
+                <li>把这两个值填进小站的 <code>assets/site-config.js</code>，并确认 <code>enabled: true</code>，推上线即可。</li>
+              </ol>
+            </div>
+          </div>
+          <div class="guestbook__empty" id="guestbookLoading">
+            <div class="guestbook__spin" aria-hidden="true"></div>
+            <p>正在把留言板搬过来…</p>
+          </div>
+        </div>
+        <noscript><p class="guestbook__foot">留言板需要 JavaScript 才能加载。</p></noscript>
+      </div>
+      <p class="gallery__hint reveal" id="guestbookHint">留言存放在 GitHub Discussions 里，不会丢；想说话就点开登录 GitHub 写一句</p>
+    </div>
+  </section>
+
   <!-- ================= 找我 ================= -->
   <section class="sec sec--alt" id="connect" aria-labelledby="connectTitle">
     <div class="sec__inner">
       <div class="sec-head reveal">
-        <span class="sec-head__num">06</span>
+        <span class="sec-head__num">09</span>
         <div>
           <p class="sec-head__en">Connect</p>
           <h2 class="sec-head__title" id="connectTitle">找我玩</h2>
@@ -1009,7 +1295,22 @@ body.is-admin .wall__admin{display:flex}
 <input type="file" id="adminFile" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif" multiple hidden>
 <div class="admin__busy" id="adminBusy" hidden><div><span class="admin__spin" aria-hidden="true"></span><span id="adminBusyText">正在提交…</span></div></div>
 
+<!-- 小问答结果卡片弹层 -->
+<div class="quiz-result-card" id="quizCardLayer" role="dialog" aria-modal="true" aria-label="认证卡片" hidden>
+  <div class="quiz-result-card__box">
+    <button class="quiz-result-card__close" id="quizCardClose" type="button" aria-label="关闭卡片">✕</button>
+    <img id="quizCardImg" alt="刻晴小问答认证卡片">
+    <p class="quiz-result-card__tip" id="quizCardTip">右键或长按图片可以保存 · 手机上也可以直接截图</p>
+    <div class="quiz-result-card__actions">
+      <button class="is-primary" id="quizCardSave" type="button">保存卡片</button>
+      <button class="is-ghost" id="quizCardShare" type="button">复制成绩</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="quizCardFile" accept="image/*" hidden>
+
 <script src="assets/wall/wall-data.js"></script>
+<script src="assets/site-config.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1182,21 +1483,32 @@ body.is-admin .wall__admin{display:flex}
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, String(msg).length > 24 ? 5000 : 2200);
   }
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
+  function legacyCopy(text) {
     return new Promise(function (resolve, reject) {
       var ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy') ? resolve() : reject(); }
-      catch (err) { reject(err); }
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        document.execCommand('copy') ? resolve() : reject(new Error('execCommand copy returned false'));
+      } catch (err) { reject(err); }
       finally { document.body.removeChild(ta); }
     });
+  }
+  function copyText(text) {
+    /* 优先用 Clipboard API；它因页面未聚焦 / 旧浏览器不可用时，退回 textarea + execCommand。
+       注意：writeText 被拒绝是异步的，必须接 catch 才能走到降级路径。 */
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
     btn.addEventListener('click', function () {
@@ -1457,8 +1769,64 @@ body.is-admin .wall__admin{display:flex}
       redraw();
     }
 
-    window.YuhengWall = { getList: function () { return list; }, getVisible: visibleItems, setData: setData };
+    /* ----- 随便逛一张：当前标签下随机挑一张，直接开灯箱；连点会尽量避开刚才那张 ----- */
+    var randomBtn = document.getElementById('wallRandom');
+    var lastRandom = null;
+    function lucky() {
+      var visible = visibleItems();
+      if (!visible.length) { if (typeof showToast === 'function') showToast('图片墙还是空的，先去添几张留影吧'); return; }
+      var pool = visible.length > 1 ? visible.filter(function (it) { return it !== lastRandom; }) : visible;
+      var it = pool[Math.floor(Math.random() * pool.length)];
+      lastRandom = it;
+      var idx = visible.indexOf(it);
+      openLightbox(visible.map(function (v) { return { src: v.src, caption: captionOf(v), name: downloadNameOf(v) }; }), idx);
+    }
+    if (randomBtn) {
+      randomBtn.addEventListener('click', lucky);
+      new MutationObserver(function () { randomBtn.hidden = !(list.length > 0); }).observe(section, { attributes: true, attributeFilter: ['hidden'] });
+      randomBtn.hidden = !(list.length > 0);
+    }
+
+    window.YuhengWall = { getList: function () { return list; }, getVisible: visibleItems, setData: setData, random: lucky };
     setData(window.YUHENG_WALL);
+  })();
+
+  /* ---------- 留言板（giscus · GitHub Discussions） ---------- */
+  (function () {
+    var box = document.getElementById('giscusBox');
+    var loading = document.getElementById('guestbookLoading');
+    var empty = document.getElementById('guestbookEmpty');
+    var hint = document.getElementById('guestbookHint');
+    if (!box) return;
+    var cfg = (window.YUHENG_CONFIG && window.YUHENG_CONFIG.giscus) || {};
+    var on = cfg.enabled === true && cfg.repoId && cfg.categoryId;
+    if (!on) {
+      if (loading) loading.hidden = true;
+      if (empty) empty.hidden = false;
+      box.classList.remove('is-loading');
+      return;
+    }
+    /* 已配置：把加载提示换成 giscus 的 iframe */
+    if (loading) loading.hidden = true;
+    if (empty) empty.hidden = true;
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.setAttribute('data-repo', cfg.repo);
+    s.setAttribute('data-repo-id', cfg.repoId);
+    s.setAttribute('data-category', cfg.category || 'Announcements');
+    s.setAttribute('data-category-id', cfg.categoryId);
+    s.setAttribute('data-mapping', cfg.mapping || 'pathname');
+    s.setAttribute('data-strict', String(typeof cfg.strict === 'number' ? cfg.strict : 0));
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', 'transparent_dark');
+    s.setAttribute('data-lang', 'zh-CN');
+    s.setAttribute('data-loading', 'lazy');
+    box.appendChild(s);
+    if (hint) hint.textContent = '留言存放在 GitHub Discussions 里，不会丢；想说话就登录 GitHub 写一句';
   })();
 
   /* ---------- 站长模式：在网页里直接上传 / 编辑 / 删除图片墙 ---------- */
@@ -1993,6 +2361,455 @@ body.is-admin .wall__admin{display:flex}
     };
 
     restoreSession();
+  })();
+
+  /* ---------- 今日签 ---------- */
+  (function () {
+    var card = document.getElementById('signCard');
+    var textEl = document.getElementById('signText');
+    var fromEl = document.getElementById('signFrom');
+    var dateEl = document.getElementById('signDate');
+    var sealEl = document.getElementById('signSeal');
+    var redrawBtn = document.getElementById('signRedraw');
+    var copyBtn = document.getElementById('signCopy');
+    if (!card || !textEl) return;
+
+    /* 签池：按「刻晴的语气」整理的句子。src 标明出处，拿不准是原话的写「转述」。 */
+    var signs = [
+      { text: '与其把希望寄托在神明身上，我更愿意相信人自己的双手。', tag: '信念', src: '角色故事 · 转述' },
+      { text: '今日事，今日毕。', tag: '工作观', src: '角色语音 · 转述' },
+      { text: '只要你想做，就没有做不到的事情。', tag: '鼓励', src: '角色语音 · 转述' },
+      { text: '我是刻晴，璃月七星中的「玉衡」。', tag: '初见', src: '初识语音' },
+      { text: '你亲手做的耳坠？十分精巧的造型呢。', tag: '生日', src: '生日来信' },
+      /* 以下为小站按刻晴语气写的寄语，不是游戏内原话，出处标为「本站寄语」 */
+      { text: '要是累了，就歇一歇。我不会催你，但你也别停下。', tag: '提醒', src: '本站寄语 · 仿刻晴语气' },
+      { text: '雷霆落下来之前，先把手上的事做完。', tag: '专注', src: '本站寄语 · 仿刻晴语气' },
+      { text: '璃月港的灯还亮着，我就不会先睡。', tag: '守夜', src: '本站寄语 · 仿刻晴语气' },
+      { text: '别把希望交给明天，今天的事今天就了结。', tag: '行动', src: '本站寄语 · 仿刻晴语气' },
+      { text: '效率，是把每一件小事都当回事。', tag: '效率', src: '本站寄语 · 仿刻晴语气' },
+      { text: '抬起头来。路是人走出来的，不是天上掉下来的。', tag: '向前', src: '本站寄语 · 仿刻晴语气' },
+      { text: '若是有人想替你决定一切，记得先问他，凭什么。', tag: '骨气', src: '本站寄语 · 仿刻晴语气' },
+      { text: '夜里风大，记得把外套带上。', tag: '叮嘱', src: '本站寄语 · 仿刻晴语气' },
+      { text: '你的辛苦，我看得见。', tag: '肯定', src: '本站寄语 · 仿刻晴语气' },
+      { text: '别急着否定自己——你比你以为的更能干。', tag: '打气', src: '本站寄语 · 仿刻晴语气' },
+      { text: '把该做的事做好，剩下的交给时间。', tag: '定心', src: '本站寄语 · 仿刻晴语气' },
+      { text: '剑要快，心要定，答应自己的事不能赖。', tag: '自勉', src: '本站寄语 · 仿刻晴语气' },
+      { text: '今日的雨再急，也只是一场雨而已。', tag: '宽心', src: '本站寄语 · 仿刻晴语气' },
+      { text: '认真对待每一件小事的人，运气不会太差。', tag: '认真', src: '本站寄语 · 仿刻晴语气' },
+      { text: '不必事事都求神，先把自己能做的做完。', tag: '自立', src: '本站寄语 · 仿刻晴语气' },
+      { text: '慢一点没关系，只要方向是对的。', tag: '耐性', src: '本站寄语 · 仿刻晴语气' },
+      { text: '想不明白的事，先放着；睡一觉，雷声就过去了。', tag: '歇息', src: '本站寄语 · 仿刻晴语气' },
+      { text: '你不必活成任何人期待的样子，包括我。', tag: '自由', src: '本站寄语 · 仿刻晴语气' },
+      { text: '若是开心，就大声笑出来；若是难过，也别憋着。', tag: '关心', src: '本站寄语 · 仿刻晴语气' },
+      { text: '玉衡星也是会累的。所以，我今天准你早点休息。', tag: '特权', src: '本站寄语 · 仿刻晴语气' },
+      { text: '别怕出错。做错了就改，改了就是新的一天。', tag: '容错', src: '本站寄语 · 仿刻晴语气' },
+      { text: '喜欢什么就去追，别等别人替你下决定。', tag: '勇气', src: '本站寄语 · 仿刻晴语气' }
+    ];
+
+    var cfg = (window.YUHENG_CONFIG && window.YUHENG_CONFIG.sign) || {};
+    var byDate = cfg.byDate !== false;
+    var PAST = 'yuheng.sign.past.v1';   // 已抽过的签：{ '2026-12-29': [idx, ...] }
+    var todayStr = '';
+    var current = null;
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function todayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    function hashStr(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) : (h * 16777619); } return h >>> 0; }
+    function dateIndex(key) { return hashStr('yuheng-sign|' + key) % signs.length; }
+
+    function readPast() {
+      try { var raw = localStorage.getItem(PAST); return raw ? JSON.parse(raw) || {} : {}; } catch (e) { return {}; }
+    }
+    function writePast(obj) { try { localStorage.setItem(PAST, JSON.stringify(obj)); } catch (e) { /* 无痕模式等写不了就算了 */ } }
+    function pastFor(key) { var all = readPast(); var arr = all[key]; return Array.isArray(arr) ? arr.filter(function (i) { return signs[i]; }) : []; }
+
+    function weekdayOf(d) { return '日一二三四五六'.charAt(d.getDay()); }
+    function render(idx) {
+      current = signs[idx];
+      textEl.classList.add('is-out');
+      setTimeout(function () {
+        textEl.innerHTML = '';
+        var span = document.createElement('span');
+        span.textContent = current.text;
+        textEl.appendChild(span);
+        fromEl.innerHTML = '';
+        fromEl.appendChild(document.createTextNode('— 刻晴 · ' + current.tag));
+        var small = document.createElement('small');
+        small.textContent = current.src;
+        fromEl.appendChild(small);
+        sealEl.textContent = current.tag.charAt(0);
+        textEl.classList.remove('is-out');
+        card.classList.remove('is-fresh');
+        void card.offsetWidth;
+        card.classList.add('is-fresh');
+        redrawBtn.disabled = false;
+      }, reduce ? 0 : 300);
+    }
+    function showToday() {
+      todayStr = todayKey();
+      var d = new Date();
+      if (dateEl) { dateEl.innerHTML = ''; dateEl.appendChild(document.createTextNode(d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' · 周' + weekdayOf(d) + '　')); var b = document.createElement('b'); b.textContent = '第 ' + (dateIndex(todayStr) + 1) + ' 签'; dateEl.appendChild(b); }
+      render(byDate ? dateIndex(todayStr) : Math.floor(Math.random() * signs.length));
+    }
+    function redraw() {
+      todayStr = todayKey();
+      redrawBtn.disabled = true;
+      var all = readPast();
+      var past = pastFor(todayStr);
+      var pool = [];
+      for (var i = 0; i < signs.length; i++) if (past.indexOf(i) === -1) pool.push(i);
+      if (!pool.length) pool = signs.map(function (_, i) { return i; }).filter(function (i) { return i !== signs.indexOf(current); });
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      var next = {};
+      next[todayStr] = past.indexOf(pick) === -1 ? past.concat([pick]) : past;
+      /* 只留最近 14 天的记录，别把 localStorage 越写越大 */
+      var keys = Object.keys(all).sort().slice(-14);
+      var trimmed = {};
+      keys.forEach(function (k) { trimmed[k] = k === todayStr ? next[todayStr] : all[k]; });
+      if (keys.indexOf(todayStr) === -1) trimmed[todayStr] = next[todayStr];
+      writePast(trimmed);
+      render(pick);
+    }
+
+    if (redrawBtn) redrawBtn.addEventListener('click', redraw);
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      if (!current) return;
+      var line = '「' + current.text + '」\n—— 刻晴 · 今日签（' + current.tag + '）';
+      copyText(line).then(function () { showToast('已复刻到剪贴板，拿去发给想发的人吧'); })
+        .catch(function () { showToast('复制失败，手动选中签文吧'); });
+    });
+
+    /* 跨过零点时自动换成新一天的签 */
+    var lastKey = '';
+    function tickMidnight() {
+      if (document.hidden) return;
+      var nowKey = todayKey();
+      if (lastKey && nowKey !== lastKey) { lastKey = nowKey; showToday(); }
+    }
+    document.addEventListener('visibilitychange', tickMidnight);
+    setInterval(tickMidnight, 60000);
+
+    showToday();
+    lastKey = todayKey();
+  })();
+
+  /* ---------- 刻晴小问答 ---------- */
+  (function () {
+    var intro = document.getElementById('quizIntro');
+    var play = document.getElementById('quizPlay');
+    var result = document.getElementById('quizResult');
+    var startBtn = document.getElementById('quizStart');
+    var retryBtn = document.getElementById('quizRetry');
+    var cardBtn = document.getElementById('quizCard');
+    var closeBtn = document.getElementById('quizCardClose');
+    if (!intro || !play || !result || !startBtn) return;
+
+    /* 每道题：q 题干 / opts 选项（第 1 个是正确答案，出题时会打乱）/ why 解析 / tag 分类 */
+    var bank = [
+      { q: '刻晴在璃月七星中担任的是哪一颗星？', opts: ['玉衡星', '天权星', '天璇星', '摇光星'], why: '玉衡是北斗第五星；刻晴在璃月七星中掌管土地与建设这一块。', tag: '身份' },
+      { q: '刻晴的角色称号「霆霓快雨」中，「霆霓」指的是什么？', opts: ['急雷', '暴雨', '美人', '长剑'], why: '「霆霓」本义是急雷，这句称号形容她雷厉风行、利落果决。', tag: '称号' },
+      { q: '刻晴的命之座叫什么？', opts: ['金紫定垂座', '孤身孑影座', '灵犀座', '雷霆座'], why: '刻晴的命之座是「金紫定垂座」，取自紫绶金印的典故。', tag: '命之座' },
+      { q: '刻晴的元素战技是？', opts: ['星斗归位', '云来剑法', '天街巡游', '玉衡之贵'], why: '「星斗归位」是元素战技；云来剑法是普通攻击，天街巡游是元素爆发。', tag: '战斗' },
+      { q: '刻晴的元素爆发是？', opts: ['天街巡游', '星斗归位', '云来剑法', '抵天雷罚'], why: '「天街巡游」是刻晴的元素爆发，雷光倾泻、连斩不息。', tag: '战斗' },
+      { q: '刻晴的神之眼对应哪一种元素？', opts: ['雷元素', '火元素', '风元素', '岩元素'], why: '刻晴是五星雷元素单手剑角色，也是最早一批陪伴开服玩家的角色之一。', tag: '战斗' },
+      { q: '刻晴在璃月七星中主要负责哪一摊事务？', opts: ['土地与建设', '财政与贸易', '律法与治安', '军事与防务'], why: '刻晴负责土地与建设——所以她整天忙着勘察、规划，事事亲力亲为。', tag: '设定' },
+      { q: '刻晴的中文配音是谁？', opts: ['谢莹', '喜多村英梨', '宴宁', '小N'], why: '中配是谢莹，日配是喜多村英梨；中配谢莹在采访里说过，很喜欢刻晴不拖延、不矫情的样子。', tag: '配音' },
+      { q: '刻晴的生日是哪一天？', opts: ['11 月 20 日', '11 月 2 日', '10 月 20 日', '12 月 20 日'], why: '刻晴的生日是 11 月 20 日——本站「找我玩」下面就有倒计时。', tag: '生日' },
+      { q: '刻晴的普通攻击叫什么名字？', opts: ['云来剑法', '天街巡游', '星斗归位', '玉衡之贵'], why: '「云来剑法」是刻晴的普通攻击；「玉衡之贵」是她施放元素爆发时的固有天赋。', tag: '战斗' },
+      { q: '以下哪一句最接近刻晴的信念？', opts: ['与其把希望寄托在神明身上，我更愿意相信人自己的双手', '一切自有天意，顺其自然便好', '只要虔诚祈祷，神明自会降下恩泽', '命运早已写好，人只要照着走'], why: '在一向把一切交给神明的璃月，刻晴偏偏相信「人」的努力——这也是她最迷人的地方。', tag: '信念' },
+      { q: '刻晴的生日来信里提到，旅行者送她的耳坠是用什么矿石做的？', opts: ['纳塔的矿石', '璃月的琉璃', '稻妻的珊瑚', '须弥的香料'], why: '她一眼就认出来：「原来是用纳塔的矿石做的……确实和璃月的琉璃质感很不一样。」——本站「来信」一节就有整封信。', tag: '生日' }
+    ];
+    var TOTAL = 10;
+    var state = null;
+
+    var elNo = document.getElementById('quizNo');
+    var elRight = document.getElementById('quizRight');
+    var elProgress = document.getElementById('quizProgress');
+    var elTag = document.getElementById('quizTag');
+    var elQ = document.getElementById('quizQ');
+    var elOpts = document.getElementById('quizOpts');
+    var elWhy = document.getElementById('quizWhy');
+    var elNext = document.getElementById('quizNext');
+    var elNextText = document.getElementById('quizNextText');
+    var elScore = document.getElementById('quizScore');
+    var elRank = document.getElementById('quizRank');
+    var elComment = document.getElementById('quizComment');
+    var elReviewList = document.getElementById('quizReviewList');
+    var reviewBox = document.getElementById('quizReview');
+    var cardLayer = document.getElementById('quizCardLayer');
+    var cardImg = document.getElementById('quizCardImg');
+    var cardSave = document.getElementById('quizCardSave');
+    var cardShare = document.getElementById('quizCardShare');
+
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function rankOf(score) {
+      if (score >= 10) return { title: '玉衡星亲传弟子', comment: '一字不差，一字不错。刻晴大概会挑一下眉，然后说：「嗯，你确实了解我。」', note: '满分 · 连细节都没放过' };
+      if (score >= 8) return { title: '雾海巡侠', comment: '十有八九都在心里，剩下的那一点，回去翻翻档案就补上了。', note: '离满分只差一步' };
+      if (score >= 5) return { title: '玉衡星小跟班', comment: '日常里常听她念叨的话你都记住了，战斗设定再补补就更稳啦。', note: '该知道的知道不少了' };
+      if (score >= 3) return { title: '璃月港路人', comment: '「刻晴？知道，就是七星里最忙的那位嘛。」——差不多是这个程度。', note: '入门了，但还没进门' };
+      return { title: '初来乍到的旅行者', comment: '没关系，璃月港的风会慢慢把她的故事吹给你听。先去看看档案，再来一次？', note: '从零开始认识她也不迟' };
+    }
+
+    function start() {
+      var qs = shuffle(bank).slice(0, TOTAL);
+      state = { qs: qs.map(function (q) { return { ref: q, order: shuffle([0, 1, 2, 3]) }; }), i: 0, right: 0, wrong: [] };
+      intro.hidden = true; result.hidden = true; play.hidden = false;
+      drawQuestion();
+      if (play.scrollIntoView && !reduce) { try { play.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }
+    }
+    function drawQuestion() {
+      var item = state.qs[state.i];
+      var q = item.ref;
+      elNo.textContent = (state.i + 1 < 10 ? '0' : '') + (state.i + 1);
+      elRight.textContent = state.right;
+      elProgress.style.width = ((state.i) / TOTAL * 100) + '%';
+      elTag.textContent = q.tag;
+      elQ.textContent = q.q;
+      elOpts.textContent = '';
+      elWhy.hidden = true; elWhy.textContent = '';
+      elNext.hidden = true;
+      item.order.forEach(function (optIdx, pos) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz__opt';
+        b.setAttribute('data-opt', String(optIdx));
+        var badge = document.createElement('i');
+        badge.textContent = 'ABCD'.charAt(pos);
+        var txt = document.createElement('span');
+        txt.textContent = q.opts[optIdx];
+        b.appendChild(badge); b.appendChild(txt);
+        b.addEventListener('click', function () { answer(optIdx, b); });
+        elOpts.appendChild(b);
+      });
+    }
+    function answer(picked, btn) {
+      var item = state.qs[state.i];
+      var q = item.ref;
+      var buttons = Array.prototype.slice.call(elOpts.children);
+      buttons.forEach(function (b) {
+        b.disabled = true;
+        var idx = Number(b.getAttribute('data-opt'));
+        if (idx === 0) b.classList.add('is-correct');
+        if (idx === picked && picked !== 0) b.classList.add('is-wrong');
+      });
+      var ok = picked === 0;
+      if (ok) state.right++;
+      else state.wrong.push({ q: q.q, right: q.opts[0], picked: q.opts[picked] });
+      elRight.textContent = state.right;
+      elProgress.style.width = ((state.i + 1) / TOTAL * 100) + '%';
+      elWhy.hidden = false;
+      elWhy.textContent = '';
+      var head = document.createElement('b');
+      head.textContent = ok ? '答对了 ✓　' : '这题没答对 · 正确答案：' + q.opts[0] + '　';
+      elWhy.appendChild(head);
+      elWhy.appendChild(document.createTextNode(q.why));
+      elNext.hidden = false;
+      elNextText.textContent = state.i === TOTAL - 1 ? '看看结果' : '下一题';
+      if (btn && btn.focus) { /* 焦点留在选项上，键盘也能 Tab 到下一题按钮 */ }
+      elNext.focus();
+    }
+    function next() {
+      if (state.i < TOTAL - 1) { state.i++; drawQuestion(); return; }
+      finish();
+    }
+    function finish() {
+      play.hidden = true; result.hidden = false;
+      var score = state.right;
+      var r = rankOf(score);
+      state.rank = r;
+      elScore.innerHTML = '';
+      elScore.appendChild(document.createTextNode(String(score)));
+      var small = document.createElement('small');
+      small.textContent = '/ ' + TOTAL + ' 题';
+      elScore.appendChild(small);
+      elRank.textContent = r.title;
+      elComment.textContent = '「' + r.comment + '」';
+      elReviewList.textContent = '';
+      if (state.wrong.length) {
+        reviewBox.hidden = false;
+        reviewBox.open = false;
+        reviewBox.querySelector('summary').textContent = '看看哪 ' + state.wrong.length + ' 题没答对';
+        state.wrong.forEach(function (w) {
+          var li = document.createElement('li');
+          var b1 = document.createElement('b'); b1.textContent = w.q;
+          li.appendChild(b1);
+          li.appendChild(document.createTextNode('　答案：' + w.right + '（你选了 ' + w.picked + '）'));
+          elReviewList.appendChild(li);
+        });
+      } else {
+        reviewBox.hidden = true;
+      }
+      showToast('答完啦：' + score + ' / ' + TOTAL + ' · ' + r.title);
+      if (result.scrollIntoView && !reduce) { try { result.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }
+    }
+
+    /* ----- 认证卡片：用 Canvas 画一张 1080×1440 的图，存成 PNG ----- */
+    var cardUrl = '';
+    function drawCard() {
+      if (!state || !state.rank) return '';
+      var W = 1080, H = 1440;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var c = cv.getContext('2d');
+      var serif = '"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif';
+      var kai = '"Kaiti SC","STKaiti","KaiTi","楷体",' + serif;
+      var sans = '"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif';
+
+      /* 底：深紫渐变 + 两团光晕 */
+      var bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#140b26'); bg.addColorStop(.55, '#0c0618'); bg.addColorStop(1, '#1a0e30');
+      c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      function glow(x, y, r, col) { var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+      glow(180, 160, 620, 'rgba(140,92,230,.34)');
+      glow(920, 1260, 600, 'rgba(230,200,135,.13)');
+      glow(900, 260, 360, 'rgba(169,124,245,.2)');
+
+      /* 雷尘：固定种子的随机点，保证每次画出来也稳定好看 */
+      var seed = 20261229;
+      function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      for (var i = 0; i < 90; i++) {
+        var px = rnd() * W, py = rnd() * H, pr = .8 + rnd() * 2.6, pa = .06 + rnd() * .3;
+        c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(205,170,255,' + pa.toFixed(3) + ')'; c.fill();
+      }
+
+      /* 金色双线边框 + 四角装饰 */
+      c.strokeStyle = 'rgba(230,200,135,.55)'; c.lineWidth = 2;
+      c.strokeRect(42, 42, W - 84, H - 84);
+      c.strokeStyle = 'rgba(230,200,135,.2)'; c.lineWidth = 1;
+      c.strokeRect(56, 56, W - 112, H - 112);
+      function corner(x, y, sx, sy) {
+        c.strokeStyle = 'rgba(230,200,135,.8)'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(x, y + 34 * sy); c.lineTo(x, y); c.lineTo(x + 34 * sx, y); c.stroke();
+      }
+      corner(42, 42, 1, 1); corner(W - 42, 42, -1, 1); corner(42, H - 42, 1, -1); corner(W - 42, H - 42, -1, -1);
+
+      /* 顶部：小标 */
+      c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.fillStyle = '#e6c887';
+      c.font = '500 26px ' + sans;
+      c.fillText('Y U H E N G   X I N G   ·   K E Q I N G', W / 2, 132);
+      c.fillStyle = 'rgba(230,200,135,.5)';
+      c.fillRect(W / 2 - 60, 156, 120, 1);
+
+      /* 大标题 */
+      c.font = '600 76px ' + serif;
+      var tg = c.createLinearGradient(0, 190, 0, 300);
+      tg.addColorStop(0, '#ffffff'); tg.addColorStop(.55, '#efe4ff'); tg.addColorStop(1, '#bf9dff');
+      c.fillStyle = tg;
+      c.fillText('刻晴小问答', W / 2, 268);
+      c.fillStyle = '#a99bbf';
+      c.font = '400 24px ' + kai;
+      c.fillText('霆霓快雨 · 玉衡星 · 粉丝认证', W / 2, 322);
+
+      /* 中央大圆 + 分数 */
+      var cx = W / 2, cy = 640, R = 232;
+      var halo = c.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.5);
+      halo.addColorStop(0, 'rgba(150,100,245,.32)'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = halo; c.beginPath(); c.arc(cx, cy, R * 1.5, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(230,200,135,.8)'; c.lineWidth = 3;
+      c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = 'rgba(214,192,255,.34)'; c.lineWidth = 2;
+      c.setLineDash([4, 14]); c.beginPath(); c.arc(cx, cy, R - 22, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+      /* 八角星芒 */
+      c.save(); c.translate(cx, cy); c.strokeStyle = 'rgba(230,200,135,.28)'; c.lineWidth = 1.5;
+      for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4 + Math.PI / 8; var l = k % 2 ? R - 34 : R + 34; c.beginPath(); c.moveTo(Math.cos(a) * (R - 34), Math.sin(a) * (R - 34)); c.lineTo(Math.cos(a) * l, Math.sin(a) * l); c.stroke(); }
+      c.restore();
+
+      /* 分数数字 */
+      var scoreTxt = String(state.right);
+      c.fillStyle = '#ffffff';
+      c.font = '700 200px ' + serif;
+      c.textAlign = 'right';
+      c.fillText(scoreTxt, cx + 24, cy + 68);
+      c.textAlign = 'left';
+      c.font = '400 42px ' + serif; c.fillStyle = 'rgba(214,192,255,.6)';
+      c.fillText('/ ' + TOTAL, cx + 34, cy + 60);
+      c.textAlign = 'center';
+
+      /* 称号 */
+      c.fillStyle = '#e6c887';
+      c.font = '600 46px ' + serif;
+      c.fillText('「 ' + state.rank.title + ' 」', W / 2, 980);
+      c.fillStyle = 'rgba(230,200,135,.45)';
+      c.fillRect(W / 2 - 90, 1006, 180, 1);
+
+      /* 评语：按宽度换行 */
+      c.fillStyle = '#d6c9ea';
+      c.font = '400 30px ' + kai;
+      var text = state.rank.comment;
+      var lines = [], cur = '';
+      for (var n = 0; n < text.length; n++) {
+        cur += text.charAt(n);
+        if (c.measureText(cur).width > 760) { lines.push(cur.slice(0, -1)); cur = text.charAt(n); }
+      }
+      if (cur) lines.push(cur);
+      lines.slice(0, 4).forEach(function (line, li) { c.fillText(line, W / 2, 1072 + li * 46); });
+
+      /* 底部落款 */
+      c.fillStyle = 'rgba(169,155,191,.8)';
+      c.font = '400 22px ' + sans;
+      var d = new Date();
+      c.fillText('玉衡小站 · jiuzeyuli.github.io/-/', W / 2, 1318);
+      c.fillStyle = 'rgba(230,200,135,.75)';
+      c.font = '400 21px ' + serif;
+      c.fillText('以雷为名 · 以剑为誓　' + d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(), W / 2, 1356);
+
+      /* 右下角小印 */
+      c.save(); c.translate(W - 132, H - 132); c.rotate(-.09);
+      c.fillStyle = 'rgba(160,40,56,.95)';
+      c.fillRect(-34, -34, 68, 68);
+      c.strokeStyle = 'rgba(255,210,210,.3)'; c.lineWidth = 2; c.strokeRect(-29, -29, 58, 58);
+      c.fillStyle = '#ffe9ec'; c.font = '600 30px ' + serif; c.textBaseline = 'middle'; c.textAlign = 'center';
+      c.fillText('刻', 0, 1);
+      c.restore();
+
+      return cv.toDataURL('image/png');
+    }
+
+    function openCard() {
+      var url = drawCard();
+      if (!url) return;
+      cardUrl = url;
+      cardImg.src = url;
+      cardLayer.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+    function closeCard() {
+      cardLayer.hidden = true;
+      document.body.style.overflow = '';
+      if (cardBtn && cardBtn.focus) cardBtn.focus();
+    }
+    function cardFileName() { return '刻晴小问答-' + state.right + '分-' + (state.rank ? state.rank.title : '成绩') + '.png'; }
+    function saveCard() {
+      if (!cardUrl) return;
+      var a = document.createElement('a');
+      a.href = cardUrl; a.download = cardFileName();
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showToast('卡片已保存到下载文件夹');
+    }
+    function shareResult() {
+      if (!state || !state.rank) return;
+      var line = '我在「刻晴 · 玉衡小站」的刻晴小问答里答对了 ' + state.right + ' / ' + TOTAL + ' 题，获封「' + state.rank.title + '」！\n你也来试试：https://jiuzeyuli.github.io/-/#quiz';
+      copyText(line).then(function () { showToast('成绩已复制，可以粘给朋友了'); }).catch(function () { showToast('复制失败，手动记一下分数吧'); });
+    }
+
+    startBtn.addEventListener('click', start);
+    retryBtn.addEventListener('click', start);
+    elNext.addEventListener('click', next);
+    cardBtn.addEventListener('click', openCard);
+    closeBtn.addEventListener('click', closeCard);
+    cardLayer.addEventListener('click', function (e) { if (e.target === cardLayer) closeCard(); });
+    cardSave.addEventListener('click', saveCard);
+    cardShare.addEventListener('click', shareResult);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !cardLayer.hidden) closeCard();
+    });
   })();
 
   /* ---------- 生日倒计时 ---------- */

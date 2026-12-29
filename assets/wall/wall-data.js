@@ -3,7 +3,7 @@
    字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */
 window.YUHENG_WALL = {
   "version": 1,
-  "updatedAt": "2026-12-29T15:47:03.220Z",
+  "updatedAt": "2026-12-29T15:47:33.422Z",
   "items": [
     {
       "id": "w-kq-01",
@@ -68,9 +68,9 @@ window.YUHENG_WALL = {
     {
       "id": "w-my8vpzne-g237qr",
       "src": "assets/wall/wall-my8vpzne-lfbp.webp",
-      "title": "VFNOJ]Z`(9({$0WLO0 T)XE",
+      "title": "小光",
       "note": "",
-      "tag": "",
+      "tag": "绝区零",
       "w": 886,
       "h": 1280,
       "added": "2026-12-29"

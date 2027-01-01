@@ -3,7 +3,7 @@
    字段：id 标识 / src 图片路径 / title 标题 / note 一句话 / tag 标签 / w,h 原图宽高 / added 收录日期 */
 window.YUHENG_WALL = {
   "version": 1,
-  "updatedAt": "2026-12-29T15:47:33.422Z",
+  "updatedAt": "2027-01-01T16:49:59.316Z",
   "items": [
     {
       "id": "w-kq-01",
@@ -74,6 +74,16 @@ window.YUHENG_WALL = {
       "w": 886,
       "h": 1280,
       "added": "2026-12-29"
+    },
+    {
+      "id": "w-myd8aha9-wg3c8g",
+      "src": "assets/wall/wall-myd8aha9-e022.webp",
+      "title": "QQ图片20270102004945",
+      "note": "",
+      "tag": "",
+      "w": 1280,
+      "h": 914,
+      "added": "2027-01-02"
     }
   ]
 };
